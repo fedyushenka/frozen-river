@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -146,7 +146,7 @@ nav button[aria-current]{background:none;color:#fff}
 main > section[hidden]{display:none}
 #uiLang{display:grid;grid-template-columns:1fr 1fr;position:relative;width:112px;flex-shrink:0;margin:8px 0 0 12px;padding:3px;background:var(--soft);border-radius:999px}
 #uiLang span{position:absolute;top:3px;bottom:3px;left:3px;width:53px;border-radius:999px;background:var(--accent);transition:transform .3s ease}
-#uiLang:has([data-ui="ko"][aria-pressed="true"]) span{transform:translateX(100%)}
+#uiLang:has([data-ui="en"][aria-pressed="true"]) span{transform:translateX(100%)}
 #uiLang button{position:relative;background:none;padding:4px 0;text-align:center;border-radius:999px;font-size:.75rem}
 #uiLang button[aria-pressed="true"]{color:#fff;font-weight:700}
 html[lang="ko"] #grid:empty::after{content:"아직 항목이 없습니다"}
@@ -499,8 +499,8 @@ aside h1{display:flex;align-items:center;gap:10px}
     <button id="infoBtn" aria-label="Credits" title="Credits"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 11v7M12 6.5v.01"/></svg></button>
     <div id="uiLang" role="group" aria-label="Language">
       <span></span>
-      <button data-ui="en" aria-pressed="true">EN</button>
-      <button data-ui="ko" aria-pressed="false">KR</button>
+      <button data-ui="ko" aria-pressed="true">KR</button>
+      <button data-ui="en" aria-pressed="false">EN</button>
     </div>
     </div>
   </nav>
@@ -1163,6 +1163,7 @@ I'm not the best at English either, so please bear with me!`,
   { tag: "My account", tagKo: "성향", note: "Arknights only", noteKo: "명일방주 전용",
     facts: [
       { what: ["I talk about", "주로 하는 얘기"], answer: ["Fyodor and Nikto! Sometimes other Arknights stuff and daily life", "표도르와 닉토! 가끔 다른 명방 이야기와 일상"] },
+      { what: ["Language", "언어"], answer: ["My account is in Korean, but I love interacting with the English community too!", "계정은 한국어로 운영하지만, 영어권 분들과의 교류도 좋아해요!"] },
       { what: ["I post", "올리는 것"], answer: ["Mostly art reposts (RT), sometimes my drawings and art I commissioned", "주로 그림 RT, 가끔 제 그림과 직접 넣은 커미션"] },
       { what: ["Spoilers", "스포일러"], answer: ["Not spoiler free!", "있어요, 주의해 주세요!"] },
       { what: ["NSFW", "수위"], answer: ["Barely any, mostly friendly", "거의 없어요, 대체로 건전해요"] },
@@ -2334,7 +2335,7 @@ if (NIKTO.length) {
 
 let savedLang;
 try { savedLang = localStorage.getItem("lang"); } catch {}
-if (savedLang === "ko") setLanguage("ko");
+setLanguage(savedLang === "en" ? "en" : "ko"); // Korean unless the visitor picked EN before
 requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("ready")));
 </script>
 </body>
