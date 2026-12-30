@@ -2337,7 +2337,7 @@ if (NIKTO.length) {
 
 // ===== GLOW: a soft green trail behind the mouse =====
 // Change these numbers to taste: size in pixels, strength 0 to 1, life in milliseconds.
-const GLOW = { on: true, size: 14, strength: .1, life: 420 };
+const GLOW = { on: true, size: 14, strength: .12, life: 180 };
 if (GLOW.on && matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const canvas = document.createElement("canvas"), pen = canvas.getContext("2d");
   canvas.id = "glow";
