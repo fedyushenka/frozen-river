@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="iconfedya.png">
-<title>Tocka Archive</title>
+<title>Frozen River | Tocka Archive</title>
 <style>
 :root{--bg:#16181c;--panel:#202329;--soft:#2a2e35;--text:#eceef2;--muted:#969ca6;--line:#30343c;--accent:#2ea866;--c1:#202329;--c2:#282c33;--shadow:0 2px 14px #0005;color-scheme:dark}
 :root[data-theme="light"]{--bg:#fcfdfe;--panel:#fff;--soft:#e9edf3;--text:#1f2023;--muted:#77797e;--line:#e9e7e3;--accent:#1b8a4f;--c1:#fff;--c2:#f3f5f8;--shadow:0 4px 20px rgba(0, 0, 0, 0.04);color-scheme:light}
@@ -388,27 +388,106 @@ aside h1{display:flex;align-items:center;gap:10px}
 #logo{flex:none;width:38px;height:38px;object-fit:contain}
 @media (max-width:700px){#logo{width:28px;height:28px}}
 /* About tab in the Room */
-#journey article{max-width:760px;padding:28px 30px}
-#journey article{display:flex;align-items:flex-start;gap:32px}
-#journey article > img{flex:none;width:140px;height:140px;margin:7px;object-fit:cover;border-radius:50%;box-shadow:0 0 0 5px var(--panel),0 0 0 7px var(--accent)}
-.story{flex:1;min-width:0}
-.story > strong{display:block;margin:4px 0 10px;color:var(--accent);font-size:1rem;overflow-wrap:anywhere}
-@media (max-width:700px){#journey article{flex-direction:column;align-items:center;gap:18px}.story{width:100%}.story > strong{text-align:center}}
-#journey h2{margin:0 0 14px;font-size:1.35rem;overflow-wrap:anywhere}
-#journey .text{line-height:1.95;font-size:.95rem}
-@media (max-width:700px){#journey article{padding:22px 20px}}
 :is(#file,#dialogue) details.closing summary::after{content:"+"}
 #about .box:focus{outline:none}
+/* Home */
+#home:not([hidden]){display:flex;flex-direction:column;align-items:center;max-width:580px;margin:0 auto;text-align:center}
+#pfp{width:140px;height:140px;margin:14px 0 24px;object-fit:cover;border-radius:50%;box-shadow:0 0 0 5px var(--bg),0 0 0 7px var(--accent)}
+#home h2{margin:0;font-size:1.7rem;line-height:1.3}
+#myBio{margin:4px 0 0;font-size:.95rem}
+#links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+#links a{display:flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;background:var(--soft)}
+#links a:is(:hover,:focus-visible){background:var(--accent);color:#fff}
+#tree{width:100%;text-align:left}
+#tree h3{margin:26px 6px 8px;color:var(--muted);font-size:.8rem;font-weight:500}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:520px){.pair{grid-template-columns:minmax(0,1fr);gap:10px}}
+#tree .card,.big{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 20px;text-align:left;text-decoration:none;color:var(--text);background:var(--panel);border-radius:18px;box-shadow:var(--shadow);transition:transform .2s}
+#tree .card:hover,.big:hover{transform:translateY(-2px)}
+#tree span{flex:1;min-width:0}
+#tree strong{display:block;font-size:1rem}
+#tree small{display:block;color:var(--muted)}
+#tree svg{flex:none;color:var(--muted)}
+#tree .card:is(:hover,:focus-visible) > svg{color:var(--accent)}
+.main{border-radius:18px;background:var(--accent);box-shadow:var(--shadow);padding-bottom:14px}
+#tree .main .big{background:none;box-shadow:none;color:#fff}
+#tree .main .big :is(small,svg),#tree .main .big:hover > svg{color:#fffd}
+.go{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px}
+.go button{color:#fff;background:#ffffff2b;border-radius:999px;font-weight:700}
+.go button:is(:hover,:focus-visible){background:#fff;color:#1b8a4f}
+#home .river{margin:26px 0 0;font-size:.78rem}
+.river small{display:block;margin-top:2px}
+@media (prefers-reduced-motion:reduce){#tree .card,.big{transition:none}}
+@media (max-width:700px){nav [data-view="home"]{grid-column:1/-1}aside{max-height:360px}}
+#about .credit{font-size:13px}
+#about .credit strong{display:block;margin-bottom:4px;color:var(--text)}
+/* profile cards */
+.pcard{margin-top:12px;padding:16px 18px;border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);border-radius:16px;background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.pcard h3{display:inline-block;margin:0 0 8px;padding:2px 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-size:.82rem}
+.pcard small{display:inline-block;margin-left:6px;padding:2px 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 9%,transparent);color:color-mix(in srgb,var(--accent) 75%,transparent);font-size:.82rem}
+.ships{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ships button{padding:8px 16px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);font-size:.92rem;font-weight:700;transition:background .25s,color .25s,transform .2s}
+.ships button:hover{transform:translateY(-1px);background:color-mix(in srgb,var(--accent) 26%,transparent)}
+.ships button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.shipText{padding:14px 4px 4px}
+.shipText b{display:block;color:var(--accent);font-size:.8rem}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;justify-items:start;gap:7px 18px;margin-top:8px;font-size:.9rem}
+.facts > span{color:var(--muted);font-size:.84rem}
+.facts button{padding:2px 12px;border:1px dashed #c9667b99;border-radius:999px;background:#c9667b1f;color:#c9667b;font-size:.8rem;transition:background .2s}
+.facts button:hover{background:#c9667b3a}
+.facts button[aria-expanded="true"]{border-color:transparent;background:none;padding-inline:0;color:var(--text);font-size:.9rem;font-weight:700}
+.facts + .text{margin-top:10px}
+.shipText{position:relative}
+.shipPicture{position:absolute;right:0;top:12px;width:min(200px,38%);border-radius:14px;mix-blend-mode:multiply;pointer-events:none}
+[data-theme="dark"] .shipPicture{mix-blend-mode:normal}
+@media (max-width:560px){.shipPicture{position:static;display:block;width:min(230px,90%);margin:12px auto 0}}
+.pcard > .facts{align-items:baseline;gap:8px 18px;margin-top:6px}
+.pcard > .facts strong{font-weight:500;line-height:1.6}
+.pcard > .facts > span{color:var(--accent);font-weight:700;font-size:.8rem}
+.pcard .tip{margin:8px 4px 0;color:var(--muted);font-size:.8rem}
+#post .pcard .text{font-size:.9rem;line-height:1.85}
+.tagRow + .tagRow{margin-top:16px}
+.tagRow strong{display:flex;align-items:center;gap:6px;color:var(--tone);font-size:.85rem;letter-spacing:.04em}
+.tagRow.heart{--tone:var(--accent)}
+.tagRow.cross{--tone:#c9667b}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips span{padding:3px 12px;border-radius:14px;background:color-mix(in srgb,var(--tone) 15%,transparent);font-size:.84rem}
+/* stack of pictures in the "Who I am" pop-up */
+#post .box{overflow-x:hidden}
+.slides{margin-top:36px;padding-top:22px;border-top:1px solid var(--line);text-align:center}
+.slides > small{display:block;color:var(--muted);font-size:.82rem}
+.deck{display:grid;justify-items:center;padding:60px 0 32px}
+.deck button{grid-area:1/1;display:grid;place-items:center;width:min(330px,76%);aspect-ratio:16/9;padding:0;overflow:hidden;color:var(--muted);border:4px solid var(--panel);border-radius:14px;box-shadow:0 6px 22px #0004;transition:filter .3s}
+.deck button:not(.front){filter:brightness(.72)}
+.deck button:not(.front):is(:hover,:focus-visible){filter:brightness(1)}
+.deck .front{cursor:zoom-in}
+.deck img{display:block;width:100%;height:100%;object-fit:cover}
+/* shh */
+#nobody{margin:34px 0 10px;padding:4px 10px;background:none;color:var(--muted);font-size:.75rem;opacity:.5;cursor:default;transition:opacity .6s}
+#nobody:hover{opacity:.75}
+#nobody.found{opacity:1;color:var(--accent)}
+#nikto{position:fixed;right:0;bottom:0;z-index:4;padding:0;background:none;border-radius:0;transform:translateX(105%);visibility:hidden;transition:transform .5s ease-in,visibility 0s .5s}
+#nikto img{display:block;height:min(62vh,560px);max-width:none}
+#nikto.peek{transform:translateX(42%) rotate(-7deg);visibility:visible;transition:transform 1.1s cubic-bezier(.2,.8,.3,1)}
+#nikto.peek:is(:hover,:focus-visible){transform:translateX(30%) rotate(-4deg);transition-duration:.5s}
+@media (max-width:700px){#nikto img{height:44vh}}
+@media (prefers-reduced-motion:reduce){#nikto,#nikto.peek,#nobody{transition:none}}
 </style>
 </head>
-<body data-view="assets">
+<body data-view="home">
 <aside>
   <h1><img id="logo" src="iconfedya.png" alt="" onerror="this.remove()"><span id="title"></span></h1>
   <hr class="under">
   <nav aria-label="Main">
     <span id="navPill"></span>
-    <small>Archive</small>
-    <button data-view="assets" aria-current="page">Assets</button>
+    <button data-view="home" aria-current="page">Home</button>
+    <hr>
+    <small>Fedyushenka's Room</small>
+    <button data-view="collection">My Collection</button>
+    <button data-view="log">Log</button>
+    <hr>
+    <small>Tocka Archive</small>
+    <button data-view="assets">Assets</button>
     <button data-view="chibi">Chibi</button>
     <hr>
     <small>Database</small>
@@ -416,13 +495,8 @@ aside h1{display:flex;align-items:center;gap:10px}
     <button data-view="file">File</button>
     <button data-view="dialogue">Dialogue</button>
     <a href="https://poploongwiki.pages.dev/#/roles/prts%3A%E5%B9%B2%E5%91%98%3A439" target="_blank" rel="noopener">Merch <span aria-hidden="true">↗</span></a>
-    <hr>
-    <small>Fedyushenka's Room</small>
-    <button data-view="collection">My Collection</button>
-    <button data-view="log">Log</button>
-    <button data-view="journey">About</button>
     <div class="langRow">
-    <button id="infoBtn" aria-label="About" title="About"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 11v7M12 6.5v.01"/></svg></button>
+    <button id="infoBtn" aria-label="Credits" title="Credits"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 11v7M12 6.5v.01"/></svg></button>
     <div id="uiLang" role="group" aria-label="Language">
       <span></span>
       <button data-ui="en" aria-pressed="true">EN</button>
@@ -463,7 +537,30 @@ aside h1{display:flex;align-items:center;gap:10px}
   </div>
 </header>
 <main>
-  <section id="assets"><div class="grid" id="grid"></div></section>
+  <section id="home">
+    <img id="pfp" src="fedyapfp.jpg" alt="" onerror="this.remove()">
+    <h2 id="myName">Fedyushenka</h2>
+    <p id="myBio"></p>
+    <div id="links"></div>
+    <div id="tree">
+      <h3>About me</h3>
+      <div class="pair" id="mePair"></div>
+      <h3>Tocka Archive</h3>
+      <div class="main">
+        <button class="big" data-go="assets"><span><strong>Check out all Fyodor assets!</strong><small>Sprites, CGs and other art</small></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="go"><button data-go="chibi">Chibi</button><button data-go="operator">Operator</button><button data-go="file">File</button><button data-go="dialogue">Dialogue</button></div>
+      </div>
+      <h3>Fedyushenka's Room</h3>
+      <div class="pair">
+      <button class="card" data-go="collection"><span><strong>My Collection</strong><small>Merch and commissions</small></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="card" data-go="log"><span><strong>Log</strong><small>Little updates</small></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <p class="river"><span lang="zh">冻河</span> <span>"Frozen River" is what Tocka's Chinese codename means.</span><small>Last updated: December 2026</small></p>
+    <button id="nobody" hidden>Nobody is here.</button>
+    <button id="nikto" aria-label="Nikto" hidden><img alt=""></button>
+  </section>
+  <section id="assets" hidden><div class="grid" id="grid"></div></section>
   <section id="chibi" hidden>
     <article>
       <h2>Tocka chibi</h2>
@@ -479,7 +576,6 @@ aside h1{display:flex;align-items:center;gap:10px}
   </section>
   <section id="collection" hidden><div class="grid" id="shelf"></div></section>
   <section id="log" hidden></section>
-  <section id="journey" hidden></section>
   <section id="operator" hidden>
     <div class="opLeft"><figure class="portrait"><div id="elite" role="group" aria-label="Elite art"><span></span><button data-elite="1" aria-pressed="true">Elite 1</button><button data-elite="2" aria-pressed="false">Elite 2</button></div><img id="opImg" alt="Tocka"><p id="opMissing" hidden></p><figcaption>Tocka/<span lang="zh">冻河</span></figcaption><div class="intro"><p>Support Operator Tocka, using his skills to make ends meet.</p><p><em>From that moment on, he had both nothing and everything.</em></p></div></figure>
     <article id="opLong"></article></div>
@@ -490,13 +586,13 @@ aside h1{display:flex;align-items:center;gap:10px}
 </main>
 </div>
 
-<dialog id="about" aria-label="About">
+<dialog id="about" aria-label="Credits">
   <div class="box" tabindex="-1" autofocus>
-    <p>Curated by @fedyushenka</p>
-    <div class="about-note">Thank you for visiting! I originally built this archive for myself so I wouldn't have to dig through folders anymore, and decided to share it hoping fellow Tocka/Fyodor fans find it useful too. I try to update it whenever I can. <strong>This is a strictly non-profit fan site created solely to gather everything of him in one place.</strong></div>
-    <a class="btn" href="https://x.com/fedyushenka" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3 3h5l13 18h-5zM19 3h2L5 21H3z"/></svg>Twitter/X</a>
-    <small class="updated">Last updated: December 2026</small>
-    <div class="credit">Operator info, files, and dialogue were taken from <a href="https://arknights.wiki.gg/wiki/Toska" target="_blank" rel="noopener">Arknights Wiki</a> (CC BY-SA). Tocka and all official assets belong to Hypergryph / Yostar.</div>
+    <p>Credits</p>
+    <div class="credit"><strong>Game assets</strong><span>Tocka, Arknights and all official assets belong to Hypergryph / Yostar.</span></div>
+    <div class="credit"><strong>Operator info, files and dialogue</strong><span>Taken from</span> <a href="https://arknights.wiki.gg/wiki/Toska" target="_blank" rel="noopener">Arknights Wiki</a> (CC BY-SA)</div>
+    <div class="credit">Thank you for visiting! I originally built this archive for myself so I wouldn't have to dig through folders anymore, and decided to share it hoping fellow Tocka/Fyodor fans find it useful too. I try to update it whenever I can.</div>
+    <div class="credit"><strong>This is a strictly non-profit fan site created solely to gather everything of him in one place.</strong></div>
     <button id="aboutClose" aria-label="Close">×</button>
   </div>
 </dialog>
@@ -1041,20 +1137,105 @@ const ASSETS = [
   { type: "other", src: "other/other_ (2).png" },
   { type: "other", src: "other/other_ (3).png" },
 ];
-// ===== ABOUT ME: your story, shown in the About tab of your Room =====
-// Write between the backticks. Line breaks are kept; leave an empty line between paragraphs.
+// ===== YOUR LINKS: the small buttons under your name =====
+// Copy a line to add one. nameKo is optional.
+const LINKS = [
+  { name: "@fedyushenka", url: "https://x.com/fedyushenka" },
+  { name: "rednote", nameKo: "샤오홍슈", url: "https://www.rednote.com/user/profile/680678a9000000000e011618" },
+  { name: "Pushoong (ask me!)", nameKo: "푸슝 (질문 받아요!)", url: "https://pushoong.com/ask/3725800124" },
+];
+// ===== HOME: your name, the line under it, and the two pop-ups =====
+// Write between the backticks. Line breaks are kept.
 // If you write only one language, delete the words in the other one and yours shows in both.
-// Photos are optional and can go in the "logs" folder: photos: ["logs/me1.jpg"],
-const ABOUT_ME = {
-  picture: "fedyapfp.jpg", // next to index.html, not in a folder
+const ME = {
   name: "Fedyushenka",
   nameKo: "이타모",
+  bio: "", // optional line under your name
+  bioKo: "",
+};
+// "Profile" pop-up: one little card per block. Copy a block to add another card.
+const PROFILE = [
+  { tag: "Me", tagKo: "저는요",
+    text: `Hi, I'm Fedyushenka! Adult, from Poland, studying Korean on my own.
+I'm not the best at English either, so please bear with me!`,
+    textKo: `안녕하세요, 이타모예요! 성인이고, 저는 외국인이에요. 그저 혼자 한국어를 공부하는 사람일 뿐이에요... (폴란드 출신이에요)
+영어도 그렇게 잘하는 편은 아니니, 어색해도 너그럽게 봐 주세요!` },
+  { tag: "My account", tagKo: "성향", note: "Arknights only", noteKo: "명일방주 전용",
+    facts: [
+      { what: ["I talk about", "주로 하는 얘기"], answer: ["Fyodor and Nikto! Sometimes other Arknights stuff and daily life", "표도르와 닉토! 가끔 다른 명방 이야기와 일상"] },
+      { what: ["I post", "올리는 것"], answer: ["Mostly art reposts (RT), sometimes my drawings and art I commissioned", "주로 그림 RT, 가끔 제 그림과 직접 넣은 커미션"] },
+      { what: ["Spoilers", "스포일러"], answer: ["Not spoiler free!", "있어요, 주의해 주세요!"] },
+      { what: ["NSFW", "수위"], answer: ["Barely any, mostly friendly", "거의 없어요, 대체로 건전해요"] },
+      { what: ["DMs, replies", "디엠·답멘"], answer: ["I'm slow to answer", "답장이 느려요"] },
+      { what: ["Sundays", "일요일"], answer: ["Not active, please avoid contacting me", "활동하지 않아요. 이날은 되도록 연락을 삼가 주세요"] },
+      { what: ["Unfollowing", "이별"], answer: ["Followers: FUB free. Mutuals: if we don't match, please block and unblock me or remove me", "팔로워분들은 FUB free. 트친분들은 성향이 안 맞으면 블언블이나 팔로워 삭제로 부탁드려요"] },
+    ] },
+  { tag: "CP", tagKo: "커플링", note: "BL>GL=HL", // note = faint text beside the tag
+    // The first one is picked at the start. Write your own thoughts between the backticks of text / textKo.
+    cps: [
+      { rank: "Main", rankKo: "최애", name: "Fyodor × Nikto", nameKo: "표도르 × 닉토",
+        picture: "makesweet-bgwtbn.gif", // optional, sits next to index.html
+        // Little facts: [what, 한국어], [answer, 한국어]. adult: true hides the answer behind an 18+ click.
+        facts: [
+          { what: ["Top", "공"], answer: ["Fyodor", "표도르"] },
+          { what: ["Bottom", "수"], answer: ["Nikto", "닉토"] },
+          { what: ["Reversible?", "리버스"], answer: ["No", "불가"] },
+          { what: ["Nikto's body type", "닉토 신체 타입"], answer: ["Cuntboy", "컨트보이"], adult: true },
+        ],
+        text: ``,
+        textKo: `` },
+      { rank: "Second", rankKo: "차애", name: "Rankin × Nikto", nameKo: "렌킨 × 닉토",
+        facts: [
+          { what: ["Top", "공"], answer: ["Rankin", "렌킨"] },
+          { what: ["Bottom", "수"], answer: ["Nikto", "닉토"] },
+          { what: ["Reversible?", "리버스"], answer: ["No", "불가"] },
+          { what: ["Nikto's body type", "닉토 신체 타입"], answer: ["Cuntboy", "컨트보이"], adult: true },
+        ],
+        text: ``,
+        textKo: `` },
+      { rank: "Third", rankKo: "삼애", name: "Fyodor × Witte", nameKo: "표도르 × 위트",
+        facts: [
+          { what: ["Top", "공"], answer: ["Fyodor", "표도르"] },
+          { what: ["Bottom", "수"], answer: ["Witte", "위트"] },
+          { what: ["Reversible?", "리버스"], answer: ["Yes", "가능"] },
+          { what: ["Body types", "신체 타입"], answer: ["Depends on my mood", "그때그때 기분 따라 달라요"] },
+        ],
+        text: ``,
+        textKo: `` },
+    ],
+    tip: "Check the pictures at the end for other CPs I enjoy!", tipKo: "그 외에 좋아하는 커플링은 맨 아래 이미지를 확인해 주세요!" },
+];
+// LOVE and HATE tags at the end: ["English", "Korean"]. An empty list isn't shown.
+const LOVE = [
+  ["Fyodor", "표도르"],
+  ["Nikto", "닉토"],
+  ["Fyonikto", "표닉토"],
+  ["Everything with Fyodor in it", "표도르가 있는 모든 것"],
+  ["Talking about headcanons", "썰 푸는 것"],
+  ["Bears", "곰"],
+];
+const HATE = [
+  ["Serious insults toward Fyodor/Tocka (jokes are fine)", "표도르/토스카를 향한 심한 욕설 (장난은 제외)"],
+  ["Bashing other people's favorites", "남의 최애 비하"],
+  ["Twisting words or starting fights on purpose over different character views", "캐해 차이로 일부러 오해하거나 싸움을 거는 것"],
+  ["Fighting over CPs", "커플링으로 싸우는 것"],
+];
+// Pictures at the end of the "Profile" pop-up. They sit next to index.html, not in a folder.
+const ABOUT_PICTURES = ["info1.png", "info2.png"];
+// "My journey" pop-up. Photos are optional: photos: ["logs/me1.jpg"],
+const STORY = {
   title: "My journey with Fyodor",
   titleKo: "표도르와 함께한 여정",
   text: `Coming soon!`,
   textKo: `곧 올릴게요!`,
   photos: [],
 };
+// ===== SHH: Nikto hides behind "Nobody is here." at the bottom of Home (his name means "nobody") =====
+// The first picture is the one that peeks in; clicking him shows all of them.
+// Until the first picture exists, a gray stand-in peeks out instead.
+const NIKTO = [
+  "nikto/nikto1.png",
+];
 // ===== LOG: your own little posts =====
 // Add a new { ... }, block for each post. The newest date always shows first.
 // date is year-month-day. Everything else is optional; write only one language if you like.
@@ -1086,7 +1267,7 @@ const COLLECTION = [
 // ==================================
 
 const $ = id => document.getElementById(id);
-$("title").textContent = CHARACTER + " Archive";
+$("title").textContent = "Frozen River"; // site name; Korean is in the HOME section below
 
 let list = [], index = 0;
 
@@ -1311,6 +1492,7 @@ $("download").onclick = async () => {
     $("note").textContent = "Your browser blocks downloads from a local file. Right-click the image and choose Save image as.";
   }
 };
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => document.querySelector(`nav [data-view="${b.dataset.go}"]`).click());
 $("infoBtn").onclick = () => $("about").showModal();
 $("aboutClose").onclick = () => $("about").close();
 $("about").onclick = e => { if (e.target === $("about")) $("about").close(); };
@@ -1375,7 +1557,6 @@ const KO = {
   "Talk 1": "대화 1", "Talk 2": "대화 2", "Talk 3": "대화 3",
   "English": "영어", "Korean": "한국어", "Japanese": "일본어", "Russian": "러시아어", "Chinese": "중국어",
   "Default (#1)": "기본 (#1)", "Download": "다운로드", "Close": "닫기", "Transparent background": "투명 배경",
-  "Curated by @fedyushenka": "큐레이션: @fedyushenka",
   "Thank you for visiting! I originally built this archive for myself so I wouldn't have to dig through folders anymore, and decided to share it hoping fellow Tocka/Fyodor fans find it useful too. I try to update it whenever I can.": "방문해 주셔서 감사합니다! 원래는 폴더를 뒤지지 않으려고 저 혼자 쓰려고 만든 아카이브인데, 다른 토스카/표도르 팬분들께도 도움이 되길 바라며 공개하게 되었습니다. 시간이 날 때마다 업데이트하겠습니다.",
   "This is a strictly non-profit fan site created solely to gather everything of him in one place.": "이곳은 그에 관한 모든 것을 한곳에 모으기 위해 만든 완전한 비영리 팬 사이트입니다.",
   "Operator info, files, and dialogue were taken from": "오퍼레이터 정보, 파일, 대사 출처:",
@@ -1421,7 +1602,7 @@ const navButtons = document.querySelectorAll("nav [data-view]");
 navButtons.forEach(b => b.onclick = () => {
   const view = b.dataset.view;
   navButtons.forEach(x => x === b ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current"));
-  ["assets", "chibi", "collection", "log", "journey", "operator", "file", "dialogue"].forEach(id => $(id).hidden = id !== view);
+  ["home", "assets", "chibi", "collection", "log", "operator", "file", "dialogue"].forEach(id => $(id).hidden = id !== view);
   document.body.dataset.view = view;
   scrollTo(0, 0);
   movePill();
@@ -1673,7 +1854,7 @@ KO["Support Operator Tocka, using his skills to make ends meet."] = "자신의 �
 KO["From that moment on, he had both nothing and everything."] = "그 순간부터, 그는 아무것도 가지지 못했고 또한 모든 것을 가졌다.";
 
 // ===== FILE TABS =====
-KO["Profile"] = "객관적 이력";
+KO["Profile"] = "프로필";
 let showOriginal = false;
 const trust = n => [`Have at least ${n}% Trust with Tocka`, `토스카 신뢰도 ${n}% 이상`];
 const UNLOCK = {
@@ -1715,7 +1896,7 @@ function renderFiles() {
   const ko = uiLang === "ko";
   fileTabs.forEach(({ file, name, content, button }) => {
     const body = (showOriginal ? file.cn : ko ? file.ko : file.en).trim();
-    name.textContent = showOriginal ? file.zh : ko ? KO[file.name] || file.name : file.name;
+    name.textContent = showOriginal ? file.zh : ko ? (file.zh === "客观履历" ? "객관적 이력" : KO[file.name] || file.name) : file.name;
     name.lang = showOriginal ? "zh" : uiLang;
     content.textContent = body || (ko ? "여기에 텍스트를 붙여넣으세요" : "Paste text here");
     content.className = body ? "text" : "text empty";
@@ -1909,30 +2090,8 @@ $("post").onclick = e => { if (e.target === $("post")) $("post").close(); };
   $("log").append(row);
 });
 
-// ===== ABOUT TAB =====
-KO["About"] = "소개";
-{
-  const card = el("article"), main = el("div"), me = ABOUT_ME;
-  main.className = "story";
-  if (me.picture) {
-    const img = new Image();
-    img.alt = "";
-    img.onerror = () => img.remove();
-    img.src = url(me.picture);
-    card.append(img);
-  }
-  if (me.name || me.nameKo) main.append(el("strong", both(me.name, me.nameKo)));
-  if (me.title || me.titleKo) main.append(el("h2", both(me.title, me.titleKo)));
-  const story = el("div", both(me.text, me.textKo));
-  story.className = "text";
-  main.append(story);
-  if (me.photos?.length) main.append(photoRow(me));
-  card.append(main);
-  $("journey").append(card);
-}
-
 // ===== File and Dialogue rows unfold and fold smoothly =====
-document.querySelectorAll("#file details, #dialogue details").forEach(d => {
+function smooth(d) {
   const summary = d.querySelector("summary");
   let run;
   summary.addEventListener("click", e => {
@@ -1954,13 +2113,228 @@ document.querySelectorAll("#file details, #dialogue details").forEach(d => {
       run.cancel(); // back to automatic height
     };
   });
+}
+document.querySelectorAll("#file details, #dialogue details").forEach(smooth);
+
+// ===== HOME AND CREDITS (Korean wording) =====
+Object.assign(KO, {
+  "Home": "홈",
+  "Frozen River": "얼어붙은 강",
+  "Check out all Fyodor assets!": "표도르 에셋 전부 보러 가기!",
+  "Merch and commissions": "굿즈와 커미션",
+  "Sprites, CGs and other art": "스프라이트, CG, 기타 이미지",
+  "About me": "소개",
+  "Little updates": "소소한 근황",
+  "\"Frozen River\" is what Tocka's Chinese codename means.": "‘얼어붙은 강’은 토스카의 중국어 코드네임이 가진 뜻입니다.",
+  "Credits": "출처",
+  "Game assets": "게임 에셋",
+  "Tocka, Arknights and all official assets belong to Hypergryph / Yostar.": "토스카, 명일방주 및 모든 공식 에셋의 권리는 Hypergryph / Yostar에 있습니다.",
+  "Operator info, files and dialogue": "오퍼레이터 정보, 파일, 대사",
+  "Taken from": "출처:",
 });
+// ===== HOME: profile, pop-ups and outside links =====
+$("myName").replaceWith(Object.assign(el("h2", both(ME.name, ME.nameKo)), { id: "myName" }));
+$("myBio").replaceWith(Object.assign(el("p", both(ME.bio, ME.bioKo)), { id: "myBio" }));
+const ICON = {
+  open: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>',
+};
+function treeButton(tag, name, small, icon) {
+  const b = el(tag), words = el("span");
+  b.className = "card";
+  words.append(el("strong", name));
+  if (small) words.append(el("small", small));
+  b.append(words);
+  b.insertAdjacentHTML("beforeend", ICON[icon]);
+  return b;
+}
+function popUp(...parts) {
+  $("postBody").replaceChildren(...parts);
+  $("post").showModal();
+  $("post").querySelector(".box").scrollTop = 0;
+}
+// A stack of pictures. Click the one behind and they swap places; click the front one to open it big.
+function slides(pictures) {
+  const box = el("div"), deck = el("div");
+  box.className = "slides";
+  deck.className = "deck";
+  const item = { type: "cg", kind: "info", name: "", src: pictures[0], more: pictures.slice(1) };
+  const pose = depth => depth
+    ? `translate(${5 + depth * 9}%, ${-9 - depth * 11}%) rotate(${2 + depth * 3}deg) scale(${1 - depth * .04})`
+    : "translate(-7%, 5%) rotate(-2deg) scale(1)";
+  let order = pictures.map((_, i) => i), busy = false;
+  const cards = pictures.map((src, i) => {
+    const b = el("button"), img = new Image();
+    img.alt = "";
+    img.onerror = () => { b.textContent = "Add image at " + src; };
+    img.src = url(src);
+    b.append(img);
+    b.onclick = () => {
+      if (order[0] !== i) return swap(i);
+      listBeforeElite = list;
+      list = [item];
+      open(item);
+      $("shots").children[i]?.click();
+    };
+    return b;
+  });
+  const settle = () => order.forEach((n, depth) => {
+    cards[n].style.transform = pose(depth);
+    cards[n].style.zIndex = pictures.length - depth;
+    cards[n].classList.toggle("front", depth === 0);
+    cards[n].setAttribute("aria-label", (depth ? "Bring to the front: picture " : "Open picture ") + (n + 1));
+  });
+  function swap(i) {
+    if (busy) return;
+    const old = order[0], from = cards.map(c => c.style.transform);
+    order = [i, ...order.filter(n => n !== i && n !== old), old];
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return settle();
+    busy = true;
+    // Both move apart first, trade layers in the middle, then slide back together.
+    const move = (n, side, to) => cards[n].animate([
+      { transform: from[n], easing: "cubic-bezier(.4,0,.7,1)" },
+      { transform: `translate(${side * 48}%, 0) rotate(${side * 7}deg) scale(.96)`, easing: "cubic-bezier(.2,.7,.3,1)" },
+      { transform: to },
+    ], { duration: 560 });
+    move(old, -1, pose(order.length - 1));
+    move(i, 1, pose(0)).onfinish = () => { busy = false; };
+    setTimeout(settle, 280);
+  }
+  settle();
+  deck.append(...cards);
+  box.append(el("small", ["Additional info images", "추가 정보 이미지"]), deck);
+  if (pictures.length > 1) box.append(el("small", ["Click the back one to switch, the front one to zoom", "뒤쪽을 누르면 교체, 앞쪽을 누르면 확대"]));
+  return box;
+}
+const words = part => Object.assign(el("div", both(part.text, part.textKo)), { className: "text" });
+const SOFT = {
+  heart: '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" d="M12 19.500C6 15.500 3.500 12.500 3.500 9.200 3.500 6.600 5.500 4.800 7.800 4.800c1.800 0 3.300 1 4.200 2.700.9-1.700 2.400-2.700 4.200-2.700 2.300 0 4.300 1.800 4.300 4.400 0 3.300-2.500 6.300-8.500 10.300z"/><path fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.8" stroke-linecap="round" d="M6.300 9.300c0-1.200.7-2 1.700-2.200"/></svg>',
+  cross: '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" d="M7 7l10 10M17 7L7 17"/><path fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.600" stroke-linecap="round" d="M6.500 6.800l1.700 1.700"/></svg>',
+};
+function tagRow(mark, title, tags) {
+  const row = el("div"), chips = el("div"), head = el("strong", title);
+  head.insertAdjacentHTML("afterbegin", SOFT[mark]);
+  row.className = "tagRow " + mark;
+  chips.className = "chips";
+  chips.append(...tags.map(t => el("span", t)));
+  row.append(head, chips);
+  return row;
+}
+// Small "what: answer" lines. Adult ones stay covered until clicked, and cover again on the next click.
+function factRows(facts) {
+  const box = el("div");
+  box.className = "facts";
+  facts.forEach(f => {
+    const answer = el(f.adult ? "button" : "strong", f.adult ? "" : f.answer);
+    if (f.adult) {
+      const show = on => {
+        answer.replaceChildren(el("span", on ? f.answer : ["18+ only, click to show", "19금, 눌러서 보기"]));
+        answer.setAttribute("aria-expanded", on);
+      };
+      answer.onclick = () => show(answer.getAttribute("aria-expanded") !== "true");
+      show(false);
+    }
+    box.append(el("span", f.what), answer);
+  });
+  return box;
+}
+// Ships as bubbles; the picked one turns green and its text shows below.
+function cpRows(part) {
+  const row = el("div"), view = el("div");
+  row.className = "ships";
+  view.className = "shipText";
+  view.setAttribute("aria-live", "polite");
+  const pick = i => {
+    [...row.children].forEach((b, n) => b.setAttribute("aria-pressed", n === i));
+    const cp = part.cps[i];
+    view.replaceChildren(el("b", both(cp.rank, cp.rankKo)), ...(cp.facts?.length ? [factRows(cp.facts)] : []), ...(cp.text || cp.textKo ? [words(cp)] : []));
+    if (cp.picture) {
+      const img = new Image();
+      img.alt = "";
+      img.className = "shipPicture";
+      img.onerror = () => img.remove();
+      img.src = url(cp.picture);
+      view.append(img);
+    }
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      view.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "ease-out" });
+  };
+  row.append(...part.cps.map((cp, i) => {
+    const b = el("button", both(cp.name, cp.nameKo));
+    b.onclick = () => pick(i);
+    return b;
+  }));
+  pick(0);
+  return [row, view];
+}
+function profileCards() {
+  const cards = PROFILE.map(part => {
+    const card = el("section");
+    card.className = "pcard";
+    card.append(el("h3", both(part.tag, part.tagKo)), ...(part.note ? [el("small", both(part.note, part.noteKo))] : []), ...(part.cps ? cpRows(part) : [...(part.facts ? [factRows(part.facts)] : []), ...(part.text || part.textKo ? [words(part)] : [])]));
+    if (part.tip || part.tipKo) card.append(Object.assign(el("p", both(part.tip, part.tipKo)), { className: "tip" }));
+    return card;
+  });
+  const rows = [...(LOVE.length ? [tagRow("heart", "LOVE", LOVE)] : []), ...(HATE.length ? [tagRow("cross", "HATE", HATE)] : [])];
+  if (rows.length) {
+    const card = el("section");
+    card.className = "pcard tags";
+    card.append(...rows);
+    cards.push(card);
+  }
+  return cards;
+}
+const aboutBtn = treeButton("button", ["Profile", "프로필"], ["Preferences, CP, love and hate", "성향, 커플링, 호불호"], "open");
+aboutBtn.onclick = () => popUp(el("h2", ["Profile", "프로필"]), ...profileCards(), ...(ABOUT_PICTURES.length ? [slides(ABOUT_PICTURES)] : []));
+const storyBtn = treeButton("button", both(STORY.title, STORY.titleKo), ["How it all started", "모든 것의 시작"], "open");
+storyBtn.onclick = () => popUp(el("h2", both(STORY.title, STORY.titleKo)), words(STORY), ...(STORY.photos?.length ? [photoRow(STORY)] : []));
+$("mePair").append(aboutBtn, storyBtn);
+$("links").append(...LINKS.map(link => {
+  const a = el("a", both(link.name, link.nameKo));
+  a.className = "btn";
+  a.href = link.url;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.insertAdjacentHTML("afterbegin", /\/\/(www\.)?(x|twitter)\.com/.test(link.url)
+    ? '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" role="img" aria-label="Twitter/X"><path d="M3 3h5l13 18h-5zM19 3h2L5 21H3z"/></svg>'
+    : '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>');
+  return a;
+}));
+if (!ME.bio && !ME.bioKo) $("myBio").hidden = true;
+
+// ===== SHH =====
+KO["Nobody is here."] = "여긴 아무도 없어요.";
+KO["...Nobody was here."] = "……아무도 없었는데.";
+if (NIKTO.length) {
+  const line = $("nobody"), him = $("nikto"), img = him.querySelector("img");
+  const peek = on => {
+    him.classList.toggle("peek", on);
+    line.classList.toggle("found", on);
+    line.textContent = on ? "...Nobody was here." : "Nobody is here.";
+  };
+  line.hidden = him.hidden = false;
+  // A gray stand-in peeks out until the real picture is there.
+  img.onerror = () => {
+    img.onerror = null;
+    img.src = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="450" height="600" viewBox="0 0 450 600"><g fill="#4a5260"><circle cx="225" cy="110" r="78"/><rect x="105" y="180" width="240" height="480" rx="60"/></g><g fill="#e33"><ellipse cx="195" cy="102" rx="15" ry="12"/><ellipse cx="255" cy="102" rx="15" ry="12"/></g></svg>');
+  };
+  img.src = url(NIKTO[0]);
+  line.onclick = () => peek(!him.classList.contains("peek"));
+  him.onclick = () => {
+    const item = { type: "cg", kind: "nikto", name: "Nikto", src: NIKTO[0], more: NIKTO.slice(1) };
+    KO["Nikto"] = "닉토";
+    listBeforeElite = list;
+    list = [item];
+    open(item);
+  };
+  // He hides again when you click anywhere else.
+  document.addEventListener("click", e => {
+    if (him.classList.contains("peek") && !e.target.closest("#nikto, #nobody, #viewer")) peek(false);
+  });
+}
 
 let savedLang;
 try { savedLang = localStorage.getItem("lang"); } catch {}
 if (savedLang === "ko") setLanguage("ko");
-// Greets every visitor with the info pop-up. Delete the next line to turn this off.
-$("infoBtn").click();
 requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("ready")));
 </script>
 </body>
