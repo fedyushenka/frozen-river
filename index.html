@@ -472,6 +472,8 @@ aside h1{display:flex;align-items:center;gap:10px}
 #nikto.peek:is(:hover,:focus-visible){transform:translateX(30%) rotate(-4deg);transition-duration:.5s}
 @media (max-width:700px){#nikto img{height:44vh}}
 @media (prefers-reduced-motion:reduce){#nikto,#nikto.peek,#nobody{transition:none}}
+/* green glow that follows the mouse */
+#glow{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;pointer-events:none;overflow:hidden}
 </style>
 </head>
 <body data-view="home">
@@ -2331,6 +2333,65 @@ if (NIKTO.length) {
   document.addEventListener("click", e => {
     if (him.classList.contains("peek") && !e.target.closest("#nikto, #nobody, #viewer")) peek(false);
   });
+}
+
+// ===== GLOW: a soft green trail behind the mouse =====
+// Change these numbers to taste: size in pixels, strength 0 to 1, life in milliseconds.
+const GLOW = { on: true, size: 14, strength: .1, life: 420 };
+if (GLOW.on && matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const canvas = document.createElement("canvas"), pen = canvas.getContext("2d");
+  canvas.id = "glow";
+  canvas.setAttribute("aria-hidden", "true");
+  canvas.popover = "manual"; // lets it float above the pop-ups too
+  document.body.append(canvas);
+  const raise = () => { try { if (canvas.matches(":popover-open")) canvas.hidePopover(); canvas.showPopover(); } catch {} };
+  raise();
+  new MutationObserver(raise).observe(document.body, { attributes: true, attributeFilter: ["open"], subtree: true });
+  const fit = () => {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = innerWidth * d;
+    canvas.height = innerHeight * d;
+    pen.scale(d, d);
+  };
+  fit();
+  addEventListener("resize", fit);
+  const dot = color => {
+    const c = document.createElement("canvas"), k = c.getContext("2d"), g = k.createRadialGradient(32, 32, 0, 32, 32, 32);
+    c.width = c.height = 64;
+    g.addColorStop(0, `rgba(${color},1)`);
+    g.addColorStop(.35, `rgba(${color},.45)`);
+    g.addColorStop(1, `rgba(${color},0)`);
+    k.fillStyle = g;
+    k.fillRect(0, 0, 64, 64);
+    return c;
+  };
+  const dots = { light: dot("38,178,104"), dark: dot("92,240,160") };
+  let trail = [], last = null, running = false;
+  const draw = now => {
+    pen.clearRect(0, 0, innerWidth, innerHeight);
+    trail = trail.filter(p => now - p.t < GLOW.life);
+    const sprite = dots[document.documentElement.dataset.theme] || dots.light;
+    for (const p of trail) {
+      const left = Math.min(1, 1 - (now - p.t) / GLOW.life), size = GLOW.size * (.35 + .65 * left);
+      pen.globalAlpha = GLOW.strength * left;
+      pen.drawImage(sprite, p.x - size, p.y - size, size * 2, size * 2);
+    }
+    running = trail.length > 0;
+    if (running) requestAnimationFrame(draw);
+  };
+  addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    const now = performance.now(), from = last && now - last.t < 120 ? last : { x: e.clientX, y: e.clientY, t: now };
+    // Fill the gap between two mouse positions so fast moves stay smooth.
+    const steps = Math.min(60, Math.max(1, Math.ceil(Math.hypot(e.clientX - from.x, e.clientY - from.y) / 6)));
+    for (let i = 1; i <= steps; i++) {
+      const k = i / steps;
+      trail.push({ x: from.x + (e.clientX - from.x) * k, y: from.y + (e.clientY - from.y) * k, t: from.t + (now - from.t) * k });
+    }
+    if (trail.length > 500) trail = trail.slice(-500);
+    last = { x: e.clientX, y: e.clientY, t: now };
+    if (!running) { running = true; requestAnimationFrame(draw); }
+  }, { passive: true });
 }
 
 let savedLang;
