@@ -411,6 +411,51 @@ body:not([data-view="home"]) #backdrop{--height:300px;--blur:16px;opacity:.38;-w
 #home #links > *:is(:hover,:focus-visible),[data-theme="dark"] #home #links > *:is(:hover,:focus-visible){background:var(--accent);color:#fff}
 body #sideBtn{color:var(--text);background:color-mix(in srgb,var(--panel) 72%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .goCard{background:#1b8a4fe0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+/* side menu as a floating card (computer size) */
+@media (min-width:701px){
+  body:not(.nav-off){grid-template-columns:274px minmax(0,1fr)}
+  aside{z-index:5;top:14px;height:calc(100vh - 28px);margin:14px 0 14px 14px;border-radius:18px;background:color-mix(in srgb,var(--panel) 82%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid color-mix(in srgb,#fff 45%,transparent);box-shadow:0 8px 30px #0000001f}
+  [data-theme="dark"] aside{border-color:#ffffff1f}
+  body.nav-off aside{transform:translateX(-300px)}
+  #sideBtn{left:284px}
+  .content{position:static}
+  .content header{padding-left:66px}
+  body.nav-off .content header{padding-left:54px}
+}
+/* Home picture: reaches the bottom of the screen, blurrier the lower it goes */
+body[data-view="home"] #backdrop{--height:max(100vh,640px);-webkit-mask-image:linear-gradient(#000 0%,#000000eb 14%,#000000b8 28%,#00000075 42%,#0000003b 54%,#00000014 65%,transparent 76%);mask-image:linear-gradient(#000 0%,#000000eb 14%,#000000b8 28%,#00000075 42%,#0000003b 54%,#00000014 65%,transparent 76%)}
+body[data-view="home"] #backdrop::after{content:"";position:absolute;inset:-120px;background:url("background1.png") center 30%/cover no-repeat;filter:blur(42px) saturate(1.15);-webkit-mask-image:linear-gradient(transparent 18%,#000 46%);mask-image:linear-gradient(transparent 18%,#000 46%)}
+/* phones: slim bar on top, menu at the bottom */
+@media (max-width:700px){
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  aside,body.nav-off aside{position:sticky;top:0;z-index:5;display:flex;align-items:center;height:54px;max-height:none;padding:0 14px;opacity:1;visibility:visible;overflow:visible;background:var(--panel)}
+  aside h1{padding:0}
+  aside .under,#navPill,nav a span,#sideBtn,body.nav-off #sideBtn{display:none}
+  nav{position:fixed;inset:auto 10px calc(10px + env(safe-area-inset-bottom));z-index:6;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;padding:6px 4px}
+  nav::before{content:"";position:absolute;inset:0;border-radius:20px;background:color-mix(in srgb,var(--panel) 84%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid color-mix(in srgb,var(--text) 9%,transparent);box-shadow:0 8px 28px #0000002e}
+  nav > button,nav > a,nav [data-view="home"]{grid-column:auto;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:5px 0;font-size:10.5px;line-height:1.3;color:var(--muted);background:none;letter-spacing:-.01em}
+  nav > button::before,nav > a::before{content:"";width:22px;height:22px;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+  nav > button[aria-current]{color:var(--accent);background:none;font-weight:700}
+  .langRow{position:fixed;top:10px;right:14px;margin:0;padding:0}
+  body.nav-off .content header{padding-top:8px}
+  nav [data-view=home]{--icon:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 11l8-7 8 7v9h-5v-6H9v6H4z%22/%3E%3C/svg%3E")}
+  nav [data-view=assets]{--icon:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%224%22 width=%2218%22 height=%2216%22 rx=%223%22/%3E%3Ccircle cx=%229%22 cy=%2210%22 r=%221.6%22/%3E%3Cpath d=%22M4 18l5-4 3 2 4-5 5 6%22/%3E%3C/svg%3E")}
+  nav [data-view=chibi]{--icon:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M8.500 14.200q3.500 3.600 7 0%22/%3E%3Cpath d=%22M9 9.500v.6M15 9.500v.6%22 stroke-width=%222.400%22/%3E%3C/svg%3E")}
+  nav [data-view=operator]{--icon:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%228%22 r=%224%22/%3E%3Cpath d=%22M4 21c0-5 3.500-7 8-7s8 2 8 7%22/%3E%3C/svg%3E")}
+  nav [data-view=file]{--icon:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6%22/%3E%3C/svg%3E")}
+  nav [data-view=dialogue]{--icon:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 5h16v11h-9l-4 4v-4H4z%22/%3E%3Cpath d=%22M8 10.500h8%22/%3E%3C/svg%3E")}
+  nav > a{--icon:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 8h14l1 13H4zM8.500 8V7a3.500 3.500 0 0 1 7 0v1%22/%3E%3C/svg%3E")}
+}
+@media (max-width:389px){
+  aside h1{font-size:1rem;gap:7px}
+  #uiLang{width:114px}
+  #uiLang span{width:36px}
+  .langRow{gap:6px}
+  .langRow #infoBtn{width:30px;height:30px;padding:0;display:grid;place-items:center}
+}
+@media (max-width:345px){#title{display:none}}
+#about .credit{text-wrap:balance}
+html:lang(ko) #about .credit{word-break:keep-all}
 /* Home in the center */
 #home article,.goCard{margin-left:auto;margin-right:auto;text-align:center}
 #home article p{margin-left:auto;margin-right:auto;text-wrap:balance}
@@ -516,6 +561,7 @@ body #sideBtn{color:var(--text);background:color-mix(in srgb,var(--panel) 72%,tr
     <p>Credits</p>
     <div class="credit"><strong>Game assets</strong><span>Tocka, Arknights and all official assets belong to Hypergryph / Yostar.</span></div>
     <div class="credit"><strong>Operator info, files and dialogue</strong><span>Taken from</span> <a href="https://arknights.wiki.gg/wiki/Toska" target="_blank" rel="noopener">Arknights Wiki</a> (CC BY-SA)</div>
+    <div class="credit"><strong>Translations</strong><span>The Korean and Chinese translations are not mine for now. I'll fix the Korean myself later!</span></div>
     <div class="credit"><strong>This is a strictly non-profit fan site created solely to gather everything of him in one place.</strong></div>
     <button id="aboutClose" aria-label="Close">×</button>
   </div>
@@ -1640,6 +1686,8 @@ const TW = {
   "(Elite 1)": "（精英1）",
   "(Elite 2)": "（精英2）",
   "Home": "首頁",
+  "Translations": "翻譯",
+  "The Korean and Chinese translations are not mine for now. I'll fix the Korean myself later!": "目前的韓文和中文翻譯都不是我自己翻的。韓文之後我會親自修改！",
   "Welcome to Tocka Archive!": "歡迎來到凍河資料庫！",
   "Check out all Fyodor assets!": "來看看費奧多爾的所有素材！",
   "Sprites, CGs and other art": "立繪、CG 與其他圖片",
@@ -1720,6 +1768,10 @@ function setSidebar(open) {
 let side;
 try { side = localStorage.getItem("sidebar"); } catch {}
 setSidebar(side !== "closed");
+/* phones: a new tab always starts at its top */
+document.querySelector("nav").addEventListener("click", e => {
+  if (e.target.closest("[data-view]") && matchMedia("(max-width:700px)").matches) scrollTo(0, 0);
+});
 $("sideBtn").onclick = () => setSidebar(document.body.classList.contains("nav-off"));
 // ===== OPERATOR INFO: each pair is ["English", "Korean"] =====
 // Summarized from https://arknights.wiki.gg/wiki/Toska (skill and talent names there are unofficial).
@@ -2091,6 +2143,8 @@ document.querySelectorAll("#file details, #dialogue details").forEach(smooth);
 // ===== HOME AND CREDITS (Korean wording) =====
 Object.assign(KO, {
   "Home": "홈",
+  "Translations": "번역",
+  "The Korean and Chinese translations are not mine for now. I'll fix the Korean myself later!": "지금 한국어와 중국어 번역은 제가 직접 한 것이 아닙니다. 한국어는 나중에 직접 고칠 예정이에요!",
   "Welcome to Tocka Archive!": "토스카 아카이브에 오신 걸 환영합니다!",
   "Check out all Fyodor assets!": "표도르 에셋 전부 보러 가기!",
   "Sprites, CGs and other art": "스프라이트, CG, 기타 이미지",
