@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="iconfedya.png">
-<title>Frozen River | Tocka Archive</title>
+<title>Tocka Archive</title>
 <style>
 :root{--bg:#16181c;--panel:#202329;--soft:#2a2e35;--text:#eceef2;--muted:#969ca6;--line:#30343c;--accent:#2ea866;--c1:#202329;--c2:#282c33;--shadow:0 2px 14px #0005;color-scheme:dark}
 :root[data-theme="light"]{--bg:#fcfdfe;--panel:#fff;--soft:#e9edf3;--text:#1f2023;--muted:#77797e;--line:#e9e7e3;--accent:#1b8a4f;--c1:#fff;--c2:#f3f5f8;--shadow:0 4px 20px rgba(0, 0, 0, 0.04);color-scheme:light}
@@ -121,7 +121,7 @@ nav small{color:var(--muted);font-size:.75rem;padding:0 12px}
 nav button{background:none;text-align:left;padding:9px 12px}
 nav button[aria-current]{background:var(--soft);color:var(--accent);font-weight:700}
 nav hr{width:100%;border:none;height:1px;background:var(--line);margin:14px 0}
-body:not([data-view="assets"]) :is(.tabs:not(#shelfTabs),#count,#checkerBtn){display:none}
+body:not([data-view="assets"]) :is(.tabs,#count,#checkerBtn){display:none}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;align-items:start}
 article,.sheet{background:var(--panel);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px}
 article h2{margin:0 0 8px;font-size:1rem}
@@ -144,12 +144,15 @@ nav button[aria-current]{background:none;color:#fff}
 @media (max-width:700px){aside{display:flex;align-items:center;gap:12px}aside h1{font-size:1rem;padding:0;white-space:nowrap}aside .under{width:1px;height:24px;margin:0;flex-shrink:0}}
 @media (prefers-reduced-motion:reduce){#navPill{transition:none}}
 main > section[hidden]{display:none}
-#uiLang{display:grid;grid-template-columns:1fr 1fr;position:relative;width:112px;flex-shrink:0;margin:8px 0 0 12px;padding:3px;background:var(--soft);border-radius:999px}
-#uiLang span{position:absolute;top:3px;bottom:3px;left:3px;width:53px;border-radius:999px;background:var(--accent);transition:transform .3s ease}
-#uiLang:has([data-ui="en"][aria-pressed="true"]) span{transform:translateX(100%)}
+#uiLang{display:grid;grid-template-columns:repeat(3,1fr);position:relative;width:150px;flex-shrink:0;margin:8px 0 0 12px;padding:3px;background:var(--soft);border-radius:999px}
+#uiLang span{position:absolute;top:3px;bottom:3px;left:3px;width:48px;border-radius:999px;background:var(--accent);transition:transform .3s ease}
+#uiLang:has([data-ui="zh"][aria-pressed="true"]) span{transform:translateX(100%)}
+#uiLang:has([data-ui="en"][aria-pressed="true"]) span{transform:translateX(200%)}
 #uiLang button{position:relative;background:none;padding:4px 0;text-align:center;border-radius:999px;font-size:.75rem}
 #uiLang button[aria-pressed="true"]{color:#fff;font-weight:700}
 html[lang="ko"] #grid:empty::after{content:"아직 항목이 없습니다"}
+html[lang="zh-Hant"] #grid:empty::after{content:"目前沒有內容"}
+html[lang="zh-Hant"] body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 @media (max-width:700px){#uiLang{margin:0 0 0 8px}}
 .tabs{--col:80px;grid-template-columns:repeat(4,var(--col));transition:grid-template-columns .3s ease}
 .slider{left:12px;width:calc(var(--col) - 16px);transition:transform .3s ease,width .3s ease}
@@ -335,18 +338,8 @@ nav a span{color:var(--muted)}
   body.nav-off .content header{padding-top:58px}
 }
 /* My Collection tab */
-body:not([data-view="collection"]) #shelfTabs{display:none}
-#shelfTabs,html[lang="ko"] #shelfTabs{--col:120px}
-#shelfTabs .slider{opacity:1}
-.shelfThumb{display:block;width:100%;padding:0;border-radius:0;background:none}
 .thumb.photo{padding:0}
 .thumb.photo img{object-fit:cover}
-.shelfText{padding:8px 12px 12px;overflow-wrap:anywhere}
-.shelfText strong{display:block;font-size:.95rem}
-.shelfText small{display:block;color:var(--muted);line-height:1.5}
-.shelfText a{color:var(--accent)}
-#shelf:empty::after{content:"Nothing here yet";color:var(--muted)}
-html[lang="ko"] #shelf:empty::after{content:"아직 항목이 없습니다"}
 #shots{position:relative;display:flex;justify-content:center;gap:8px;margin-top:10px}
 #shots[hidden]{display:none}
 #shots button{display:grid;place-items:center;flex:0 1 60px;min-width:0;aspect-ratio:1/1;padding:0;overflow:hidden;border-radius:10px;color:var(--muted);opacity:.6;transition:opacity .32s ease}
@@ -359,30 +352,8 @@ html[lang="ko"] #shelf:empty::after{content:"아직 항목이 없습니다"}
 #shots img{width:100%;height:100%;object-fit:cover}
 #viewer.shots .stage{height:calc(72vh - 70px)}
 @media (max-width:600px){#viewer.shots .stage{height:calc(58vh - 70px)}}
-@media (max-width:700px){#shelfTabs,html[lang="ko"] #shelfTabs{--col:80px}#shelfTabs button{font-size:.7rem}#shelfTabs .slider{left:6px;width:calc(var(--col) - 4px)}}
 /* Log tab: short rows, each opens a pop-up */
-#log:not([hidden]){display:flex;flex-direction:column;gap:10px;max-width:760px}
-#log button{display:flex;align-items:center;gap:14px;width:100%;padding:14px 18px;text-align:left;background:var(--panel);border-radius:16px;box-shadow:var(--shadow)}
-#log button img{flex:none;width:56px;height:56px;object-fit:cover;border-radius:10px}
-.logMain{flex:1;min-width:0}
-.logMain > *{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.logMain strong{font-size:1rem}
-.logMain span{color:var(--muted);font-size:.85rem}
-:is(#log,#post) time{color:var(--accent);font-size:.78rem;font-weight:700}
-#log svg{flex:none;color:var(--muted);transition:color .2s,transform .2s}
-#log button:is(:hover,:focus-visible) svg{color:var(--accent);transform:scale(1.15)}
-#post .box{position:relative;width:min(640px,92vw);padding:30px 28px 28px}
-#post h2{margin:2px 34px 12px 0;font-size:1.25rem;overflow-wrap:anywhere}
-#post .text{line-height:1.9;font-size:.95rem}
-#postClose{position:absolute;top:12px;right:12px;width:32px;height:32px;padding:0;border-radius:50%;background:none;font-size:1.4rem;line-height:1;color:var(--muted)}
-#postClose:hover{background:var(--soft);color:var(--text)}
 @media (prefers-reduced-motion:reduce){#log svg{transition:none}}
-.logPhotos{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.logPhotos button{display:grid;place-items:center;width:130px;aspect-ratio:1/1;padding:0;overflow:hidden;border-radius:10px;color:var(--muted);font-size:.7rem;overflow-wrap:anywhere}
-.logPhotos img{width:100%;height:100%;object-fit:cover}
-@media (max-width:700px){.logPhotos button{width:calc((100% - 16px)/3)}}
-#log:empty::after{content:"Nothing here yet";color:var(--muted)}
-html[lang="ko"] #log:empty::after{content:"아직 항목이 없습니다"}
 @media (min-width:701px){aside{overflow-y:auto}}
 aside h1{display:flex;align-items:center;gap:10px}
 #logo{flex:none;width:38px;height:38px;object-fit:contain}
@@ -391,87 +362,61 @@ aside h1{display:flex;align-items:center;gap:10px}
 :is(#file,#dialogue) details.closing summary::after{content:"+"}
 #about .box:focus{outline:none}
 /* Home */
-#home:not([hidden]){display:flex;flex-direction:column;align-items:center;max-width:580px;margin:0 auto;text-align:center}
-#pfp{width:140px;height:140px;margin:14px 0 24px;object-fit:cover;border-radius:50%;box-shadow:0 0 0 5px var(--bg),0 0 0 7px var(--accent)}
-#home h2{margin:0;font-size:1.7rem;line-height:1.3}
-#myBio{margin:4px 0 0;font-size:.95rem}
-#links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
-#links a{display:flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;background:var(--soft)}
-#links a:is(:hover,:focus-visible){background:var(--accent);color:#fff}
-#tree{width:100%;text-align:left}
-#tree h3{margin:26px 6px 8px;color:var(--muted);font-size:.8rem;font-weight:500}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media (max-width:520px){.pair{grid-template-columns:minmax(0,1fr);gap:10px}}
-#tree .card,.big{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 20px;text-align:left;text-decoration:none;color:var(--text);background:var(--panel);border-radius:18px;box-shadow:var(--shadow);transition:transform .2s}
-#tree .card:hover,.big:hover{transform:translateY(-2px)}
-#tree span{flex:1;min-width:0}
-#tree strong{display:block;font-size:1rem}
-#tree small{display:block;color:var(--muted)}
-#tree svg{flex:none;color:var(--muted)}
-#tree .card:is(:hover,:focus-visible) > svg{color:var(--accent)}
-.main{border-radius:18px;background:var(--accent);box-shadow:var(--shadow);padding-bottom:14px}
-#tree .main .big{background:none;box-shadow:none;color:#fff}
-#tree .main .big :is(small,svg),#tree .main .big:hover > svg{color:#fffd}
-.go{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px}
-.go button{color:#fff;background:#ffffff2b;border-radius:999px;font-weight:700}
-.go button:is(:hover,:focus-visible){background:#fff;color:#1b8a4f}
-#home .river{margin:26px 0 0;font-size:.78rem}
-.river small{display:block;margin-top:2px}
-@media (prefers-reduced-motion:reduce){#tree .card,.big{transition:none}}
-@media (max-width:700px){nav [data-view="home"]{grid-column:1/-1}aside{max-height:360px}}
+#home article{max-width:720px;padding:34px 36px}
+#home :is(h2,p){word-break:keep-all;overflow-wrap:anywhere}
+html[lang="zh-Hant"] #home :is(h2,p){word-break:normal}
+#home h2{margin:0 0 12px;font-size:1.7rem;line-height:1.3}
+#home p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.85}
+#home small{color:var(--muted);font-size:.78rem}
+.goCard{max-width:720px;margin-top:14px;padding-bottom:18px;border-radius:16px;background:#1b8a4f;box-shadow:var(--shadow)}
+.goBig{display:flex;align-items:center;gap:14px;width:100%;padding:20px 28px 14px;text-align:left;color:#fff;background:none;border-radius:16px}
+.goBig span{flex:1;min-width:0}
+.goBig strong{display:block;font-size:1.1rem}
+#home .goBig small{color:#ffffffd9;font-size:.82rem}
+.goBig svg{flex:none;transition:transform .2s}
+.goBig:hover svg{transform:translateX(5px)}
+.goMore{display:flex;flex-wrap:wrap;gap:8px;padding:0 28px}
+.goMore button{color:#fff;background:#ffffff2b;border-radius:999px;font-weight:700;transition:background .2s,color .2s}
+.goMore button:is(:hover,:focus-visible){background:#fff;color:#1b8a4f}
+.goMore .first{background:#fff;color:#1b8a4f}
+.goMore .first:is(:hover,:focus-visible){background:#d9f2e4}
+.goCard button:focus-visible{outline-color:#fff}
+@media (prefers-reduced-motion:reduce){.goBig svg,.goMore button{transition:none}}
+@media (max-width:700px){.goBig{padding:18px 22px 12px}.goMore{padding:0 22px}}
+#links{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 20px}
+#links > *{display:flex;align-items:center;gap:7px;padding:7px 15px;border-radius:999px;background:var(--soft)}
+#links button{font-weight:700;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+#links > *:is(:hover,:focus-visible){background:var(--accent);color:#fff}
+@media (max-width:700px){nav [data-view="home"]{grid-column:1/-1}aside{max-height:320px}#home article{padding:24px 22px}#home h2{font-size:1.4rem}}
 #about .credit{font-size:13px}
 #about .credit strong{display:block;margin-bottom:4px;color:var(--text)}
-/* profile cards */
-.pcard{margin-top:12px;padding:16px 18px;border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);border-radius:16px;background:color-mix(in srgb,var(--accent) 6%,transparent)}
-.pcard h3{display:inline-block;margin:0 0 8px;padding:2px 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-size:.82rem}
-.pcard small{display:inline-block;margin-left:6px;padding:2px 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 9%,transparent);color:color-mix(in srgb,var(--accent) 75%,transparent);font-size:.82rem}
-.ships{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.ships button{padding:8px 16px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);font-size:.92rem;font-weight:700;transition:background .25s,color .25s,transform .2s}
-.ships button:hover{transform:translateY(-1px);background:color-mix(in srgb,var(--accent) 26%,transparent)}
-.ships button[aria-pressed="true"]{background:var(--accent);color:#fff}
-.shipText{padding:14px 4px 4px}
-.shipText b{display:block;color:var(--accent);font-size:.8rem}
-.facts{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;justify-items:start;gap:7px 18px;margin-top:8px;font-size:.9rem}
-.facts > span{color:var(--muted);font-size:.84rem}
-.facts button{padding:2px 12px;border:1px dashed #c9667b99;border-radius:999px;background:#c9667b1f;color:#c9667b;font-size:.8rem;transition:background .2s}
-.facts button:hover{background:#c9667b3a}
-.facts button[aria-expanded="true"]{border-color:transparent;background:none;padding-inline:0;color:var(--text);font-size:.9rem;font-weight:700}
-.facts + .text{margin-top:10px}
-.shipText{position:relative}
-.shipPicture{position:absolute;right:0;top:12px;width:min(200px,38%);border-radius:14px;mix-blend-mode:multiply;pointer-events:none}
-[data-theme="dark"] .shipPicture{mix-blend-mode:normal}
-@media (max-width:560px){.shipPicture{position:static;display:block;width:min(230px,90%);margin:12px auto 0}}
-.pcard > .facts{align-items:baseline;gap:8px 18px;margin-top:6px}
-.pcard > .facts strong{font-weight:500;line-height:1.6}
-.pcard > .facts > span{color:var(--accent);font-weight:700;font-size:.8rem}
-.pcard .tip{margin:8px 4px 0;color:var(--muted);font-size:.8rem}
-#post .pcard .text{font-size:.9rem;line-height:1.85}
-.tagRow + .tagRow{margin-top:16px}
-.tagRow strong{display:flex;align-items:center;gap:6px;color:var(--tone);font-size:.85rem;letter-spacing:.04em}
-.tagRow.heart{--tone:var(--accent)}
-.tagRow.cross{--tone:#c9667b}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.chips span{padding:3px 12px;border-radius:14px;background:color-mix(in srgb,var(--tone) 15%,transparent);font-size:.84rem}
-/* stack of pictures in the "Who I am" pop-up */
-#post .box{overflow-x:hidden}
-.slides{margin-top:36px;padding-top:22px;border-top:1px solid var(--line);text-align:center}
-.slides > small{display:block;color:var(--muted);font-size:.82rem}
-.deck{display:grid;justify-items:center;padding:60px 0 32px}
-.deck button{grid-area:1/1;display:grid;place-items:center;width:min(330px,76%);aspect-ratio:16/9;padding:0;overflow:hidden;color:var(--muted);border:4px solid var(--panel);border-radius:14px;box-shadow:0 6px 22px #0004;transition:filter .3s}
-.deck button:not(.front){filter:brightness(.72)}
-.deck button:not(.front):is(:hover,:focus-visible){filter:brightness(1)}
-.deck .front{cursor:zoom-in}
-.deck img{display:block;width:100%;height:100%;object-fit:cover}
-/* shh */
-#nobody{margin:34px 0 10px;padding:4px 10px;background:none;color:var(--muted);font-size:.75rem;opacity:.5;cursor:default;transition:opacity .6s}
-#nobody:hover{opacity:.75}
-#nobody.found{opacity:1;color:var(--accent)}
-#nikto{position:fixed;right:0;bottom:0;z-index:4;padding:0;background:none;border-radius:0;transform:translateX(105%);visibility:hidden;transition:transform .5s ease-in,visibility 0s .5s}
-#nikto img{display:block;height:min(62vh,560px);max-width:none}
-#nikto.peek{transform:translateX(42%) rotate(-7deg);visibility:visible;transition:transform 1.1s cubic-bezier(.2,.8,.3,1)}
-#nikto.peek:is(:hover,:focus-visible){transform:translateX(30%) rotate(-4deg);transition-duration:.5s}
-@media (max-width:700px){#nikto img{height:44vh}}
-@media (prefers-reduced-motion:reduce){#nikto,#nikto.peek,#nobody{transition:none}}
+/* Home background: background1.png, blurred at the top and fading down.
+   blur = how blurry, opacity = how strong, height = how far down it goes */
+#backdrop{--blur:9px;--height:min(78vh,680px);position:absolute;inset:0 0 auto;height:var(--height);overflow:hidden;opacity:.85;pointer-events:none;-webkit-mask-image:linear-gradient(#000 25%,transparent);mask-image:linear-gradient(#000 25%,transparent)}
+#backdrop::before{content:"";position:absolute;inset:calc(var(--blur) * -3);background:url("background1.png") center 30%/cover no-repeat;filter:blur(var(--blur)) saturate(1.1)}
+[data-theme="dark"] #backdrop{opacity:.5}
+/* the other tabs: a short, softer strip */
+body:not([data-view="home"]) #backdrop{--height:300px;--blur:16px;opacity:.38;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+[data-theme="dark"] body:not([data-view="home"]) #backdrop{opacity:.3}
+.content header{color:var(--text)}
+.content header #count{color:color-mix(in srgb,var(--text) 78%,transparent)}
+.content{position:relative}
+.content > :is(header,main){position:relative}
+#home article{background:color-mix(in srgb,var(--panel) 66%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid color-mix(in srgb,#fff 45%,transparent);box-shadow:0 10px 36px #0000001f}
+[data-theme="dark"] #home article{border-color:#ffffff1f}
+#home article p{color:color-mix(in srgb,var(--text) 82%,transparent)}
+#home #links > *{background:#fff;font-weight:600;box-shadow:0 0 0 1px #0000000d,0 2px 8px #0000001f}
+[data-theme="dark"] #home #links > *{background:#ffffff24;box-shadow:inset 0 0 0 1px #ffffff2e}
+#home article small{color:color-mix(in srgb,var(--text) 74%,transparent)}
+#home #links > *:is(:hover,:focus-visible),[data-theme="dark"] #home #links > *:is(:hover,:focus-visible){background:var(--accent);color:#fff}
+body #sideBtn{color:var(--text);background:color-mix(in srgb,var(--panel) 72%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.goCard{background:#1b8a4fe0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+/* Home in the center */
+#home article,.goCard{margin-left:auto;margin-right:auto;text-align:center}
+#home article p{margin-left:auto;margin-right:auto;text-wrap:balance}
+#home #links,.goMore{justify-content:center}
+.goBig{position:relative;text-align:center;padding-left:56px;padding-right:56px}
+.goBig svg{position:absolute;right:24px;top:50%;margin-top:-8px}
 /* green glow that follows the mouse */
 #glow{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;pointer-events:none;overflow:hidden}
 </style>
@@ -484,11 +429,7 @@ aside h1{display:flex;align-items:center;gap:10px}
     <span id="navPill"></span>
     <button data-view="home" aria-current="page">Home</button>
     <hr>
-    <small>Fedyushenka's Room</small>
-    <button data-view="collection">My Collection</button>
-    <button data-view="log">Log</button>
-    <hr>
-    <small>Tocka Archive</small>
+    <small>Archive</small>
     <button data-view="assets">Assets</button>
     <button data-view="chibi">Chibi</button>
     <hr>
@@ -501,14 +442,16 @@ aside h1{display:flex;align-items:center;gap:10px}
     <button id="infoBtn" aria-label="Credits" title="Credits"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 11v7M12 6.5v.01"/></svg></button>
     <div id="uiLang" role="group" aria-label="Language">
       <span></span>
-      <button data-ui="ko" aria-pressed="true">KR</button>
-      <button data-ui="en" aria-pressed="false">EN</button>
+      <button data-ui="ko" aria-pressed="true" title="한국어">KR</button>
+      <button data-ui="zh" aria-pressed="false" title="繁體中文">CN</button>
+      <button data-ui="en" aria-pressed="false" title="English">EN</button>
     </div>
     </div>
   </nav>
 </aside>
     <button id="sideBtn" aria-label="Hide or show the sidebar" title="Hide or show the sidebar" aria-expanded="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
 <div class="content">
+<div id="backdrop" aria-hidden="true"></div>
 <header>
   
   
@@ -520,13 +463,6 @@ aside h1{display:flex;align-items:center;gap:10px}
       <button data-filter="sprite" aria-pressed="false">Sprites</button>
       <button data-filter="cg" aria-pressed="false">CGs</button>
       <button data-filter="other" aria-pressed="false">Other</button>
-    </div>
-    <div class="tabs" id="shelfTabs">
-      <span class="slider"></span>
-      <button data-shelf="all" aria-pressed="true">All</button>
-      <button data-shelf="official" aria-pressed="false">Official</button>
-      <button data-shelf="commission" aria-pressed="false">Commissions</button>
-      <button data-shelf="fan" aria-pressed="false">Fan-Made</button>
     </div>
     <span id="count"></span>
     <span class="spacer"></span>
@@ -540,27 +476,16 @@ aside h1{display:flex;align-items:center;gap:10px}
 </header>
 <main>
   <section id="home">
-    <img id="pfp" src="fedyapfp.jpg" alt="" onerror="this.remove()">
-    <h2 id="myName">Fedyushenka</h2>
-    <p id="myBio"></p>
-    <div id="links"></div>
-    <div id="tree">
-      <h3>About me</h3>
-      <div class="pair" id="mePair"></div>
-      <h3>Tocka Archive</h3>
-      <div class="main">
-        <button class="big" data-go="assets"><span><strong>Check out all Fyodor assets!</strong><small>Sprites, CGs and other art</small></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        <div class="go"><button data-go="chibi">Chibi</button><button data-go="operator">Operator</button><button data-go="file">File</button><button data-go="dialogue">Dialogue</button></div>
-      </div>
-      <h3>Fedyushenka's Room</h3>
-      <div class="pair">
-      <button class="card" data-go="collection"><span><strong>My Collection</strong><small>Merch and commissions</small></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      <button class="card" data-go="log"><span><strong>Log</strong><small>Little updates</small></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
+    <article>
+      <h2>Welcome to Tocka Archive!</h2>
+      <p>Thank you for visiting! I originally built this archive for myself so I wouldn't have to dig through folders anymore, and decided to share it hoping fellow Tocka/Fyodor fans find it useful too. I try to update it whenever I can.</p>
+      <div id="links"></div>
+      <small>Last updated: January 2027</small>
+    </article>
+    <div class="goCard">
+      <button class="goBig" data-go="assets"><span><strong>Check out all Fyodor assets!</strong><small>Sprites, CGs and other art</small></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="goMore"><button class="first" data-go="assets">Assets</button><button data-go="chibi">Chibi</button><button data-go="operator">Operator</button><button data-go="file">File</button><button data-go="dialogue">Dialogue</button></div>
     </div>
-    <p class="river"><span lang="zh">冻河</span> <span>"Frozen River" is what Tocka's Chinese codename means.</span><small>Last updated: December 2026</small></p>
-    <button id="nobody" hidden>Nobody is here.</button>
-    <button id="nikto" aria-label="Nikto" hidden><img alt=""></button>
   </section>
   <section id="assets" hidden><div class="grid" id="grid"></div></section>
   <section id="chibi" hidden>
@@ -576,8 +501,6 @@ aside h1{display:flex;align-items:center;gap:10px}
       <a class="btn" href="https://prts.wiki/w/%E5%86%BB%E6%B2%B3#%E5%B9%B2%E5%91%98%E6%A8%A1%E5%9E%8B" target="_blank" rel="noopener">Open chibi viewer ↗</a>
     </article>
   </section>
-  <section id="collection" hidden><div class="grid" id="shelf"></div></section>
-  <section id="log" hidden></section>
   <section id="operator" hidden>
     <div class="opLeft"><figure class="portrait"><div id="elite" role="group" aria-label="Elite art"><span></span><button data-elite="1" aria-pressed="true">Elite 1</button><button data-elite="2" aria-pressed="false">Elite 2</button></div><img id="opImg" alt="Tocka"><p id="opMissing" hidden></p><figcaption>Tocka/<span lang="zh">冻河</span></figcaption><div class="intro"><p>Support Operator Tocka, using his skills to make ends meet.</p><p><em>From that moment on, he had both nothing and everything.</em></p></div></figure>
     <article id="opLong"></article></div>
@@ -593,7 +516,6 @@ aside h1{display:flex;align-items:center;gap:10px}
     <p>Credits</p>
     <div class="credit"><strong>Game assets</strong><span>Tocka, Arknights and all official assets belong to Hypergryph / Yostar.</span></div>
     <div class="credit"><strong>Operator info, files and dialogue</strong><span>Taken from</span> <a href="https://arknights.wiki.gg/wiki/Toska" target="_blank" rel="noopener">Arknights Wiki</a> (CC BY-SA)</div>
-    <div class="credit">Thank you for visiting! I originally built this archive for myself so I wouldn't have to dig through folders anymore, and decided to share it hoping fellow Tocka/Fyodor fans find it useful too. I try to update it whenever I can.</div>
     <div class="credit"><strong>This is a strictly non-profit fan site created solely to gather everything of him in one place.</strong></div>
     <button id="aboutClose" aria-label="Close">×</button>
   </div>
@@ -616,13 +538,6 @@ aside h1{display:flex;align-items:center;gap:10px}
     </div>
     <div id="epInfo"></div>
     </div>
-  </div>
-</dialog>
-
-<dialog id="post" aria-labelledby="postBody">
-  <div class="box">
-    <button id="postClose" aria-label="Close">×</button>
-    <div id="postBody"></div>
   </div>
 </dialog>
 
@@ -657,13 +572,13 @@ aside h1{display:flex;align-items:center;gap:10px}
 // ===== PASTE DATABASE TEXT HERE =====
 // Paste between the backticks. Line breaks are kept.
 // ===== FILE TEXT: paste between the backticks =====
-// en = your English translation, ko = your Korean one, cn = original Chinese
+// en = your English translation, ko = your Korean one, cn = original Chinese, tw = the original in Traditional Chinese
 const FILES = [
-  { name: "Profile", zh: "客观履历",
+  { name: "Profile", zh: "客观履历", zhT: "客觀履歷",
     en: `Tocka (冻河, "Frozen River"), real name Fyodor Vladimirovich ■■■■, the rest of the objective records are missing.`,
     ko: `토스카(冻河, ‘얼어붙은 강’), 본명 표도르 블라디미로비치 ■■■■. 그 외 객관적 이력은 누락됨.`,
-    cn: `冻河，本名费奥多尔·弗拉基米罗维奇·■■■■，其余客观履历缺失。` },
-  { name: "Clinical Analysis", zh: "临床诊断分析",
+    cn: `冻河，本名费奥多尔·弗拉基米罗维奇·■■■■，其余客观履历缺失。`, tw: `凍河，本名費奧多爾·弗拉基米羅維奇·■■■■，其餘客觀履歷缺失。` },
+  { name: "Clinical Analysis", zh: "临床诊断分析", zhT: "臨床診斷分析",
     en: `The imaging test results show that the outlines of the operator's internal organs are blurred, abnormal shadows are visible, and abnormal originium particles are detected in the circulatory system, indicating signs of Oripathy infection. At this stage, the operator can be confirmed as an Oripathy infected individual.
 
 [Somatic Cell-Originium Assimilation Rate] 3%
@@ -693,8 +608,17 @@ We thought he would have a relatively clear understanding of how he became infec
 尚在可控范围之内，据干员冻河自述，他甚少接触源石。从伤口分析和检验结果来看，推测感染是由源石制品接触不当造成。
 
 我们以为他会对自己如何感染矿石病有较为清楚的认知，毕竟，乌萨斯人在这方面大都相当谨慎小心。可问起原因，他却只是说：“在逃亡的过程里，什么事都有可能发生吧。”
-……从中我们可以窥见在许多病人身上都出现过的消极态度，这非常危险，需要持续观察。` },
-  { name: "Archive File 1", zh: "档案资料一",
+……从中我们可以窥见在许多病人身上都出现过的消极态度，这非常危险，需要持续观察。`, tw: `造影檢測結果顯示，該幹員體內臟器輪廓模糊，可見異常陰影，循環系統內源石顆粒檢測異常，有礦石病感染跡象，現階段可確認為礦石病感染者。
+
+【體細胞與源石融合率】3%
+幹員右腿小腿腿腹至腳踝部分可見少量源石結晶。
+
+【血液源石結晶密度】0.21u/L
+尚在可控範圍之內，據幹員凍河自述，他甚少接觸源石。從傷口分析和檢驗結果來看，推測感染是由源石製品接觸不當造成。
+
+我們以為他會對自己如何感染礦石病有較為清楚的認知，畢竟，烏薩斯人在這方面大都相當謹慎小心。可問起原因，他卻只是說：「在逃亡的過程裡，什麼事都有可能發生吧。」
+……從中我們可以窺見在許多病人身上都出現過的消極態度，這非常危險，需要持續觀察。` },
+  { name: "Archive File 1", zh: "档案资料一", zhT: "檔案資料一",
     en: `It began with a report from a mobile medical team that was then stationed in southern Ursus. They had taken in a young Ursus man suffering from an Oripathy attack, but they could not alleviate his persistent fever symptoms, nor could they confirm his identity, so they had no choice but to contact Rhodes Island headquarters to seek help.
 Headquarters had no objection whatsoever to accepting him for Oripathy treatment—Rhodes Island never refuses aid because a patient's identity is special or their records are missing. But once he was actually transported back to headquarters, whether he would subsequently be allowed to obtain sustained medical support by participating in missions like everyone else, and even become a formal Rhodes Island operator, required a decision by all the senior management then at headquarters. After several rounds of discussion, finally, carrying a confirmation reply from Grypherburg, Kal'tsit walked into the meeting room where the Doctor, Amiya, and the heads of the other departments were all present, and settled the result: consistent with standard procedure, Rhodes Island would provide him with the necessary medical help, and in exchange, he would also participate in missions as a formal operator. As long as appropriate contingency plans were established, most of the problems that accepting him might trigger could be handled. Rhodes Island will not give up treating a patient for any external reason.
 
@@ -736,8 +660,21 @@ This "noble" reformed the tax system, abolished the title of "Commander" to weak
 ——凯尔希
 
 这位“贵族”，他改革税制，裁撤“统帅”名目以削弱军权，也尝试了改善感染者生存状况……他做了那么多都没能挽救帝国的衰颓，也没能彻底宣判它的死刑，大概也想不到一纸小小的法案，会既成为加速帝国毁灭的关键一环，也成为罗德岛决心冒着风险收留他的原因之一吧。
+——Raidian`, tw: `事情始於一支當時停留在烏薩斯南部的流動醫療隊的報告。他們收容了一名礦石病發作的烏薩斯青年，卻無法緩解他的持續發熱症狀，也無法確認他的身份，只能選擇聯繫羅德島總部尋求幫助。
+總部對於接收他進行礦石病治療毫無異議，羅德島從不因患者的身份特殊或履歷缺失而拒絕救助。但當他真的被運送回總部之後，對於後續是否允許他像其他人一樣用參與任務來獲取持續的醫療支持，乃至於成為羅德島的正式幹員，卻需要當時在總部的所有高層管理人員決定。幾輪磋商過後，最終，帶著聖駿堡方面的確認覆函，凱爾希走進博士、阿米婭與其他各部負責人都在場的會議室，將結果定下：與常規情況一致，羅德島向其提供必要的醫療幫助，作為交換，他也會作為正式幹員參與任務。只要建立合適的應急預案，就能夠應對收留他可能引發的多數問題。羅德島不會因為任何外因放棄救治病人。
+
+【醫學報告摘錄】
+……參考精密體檢結果可知，除早期礦石病之外，幹員凍河還患有哮喘、慢性胃炎、冠心病等一系列慢性疾病，需要在患者本人的配合下制定專門的治療方案，長期關注，持續調整。此外，幹員凍河還在心理測量中拿到了較低分數，我們推測是由於他對測量表上的題目都存在一定的理解誤差所致。顯然，心理問題並不是烏薩斯醫學界重點關注的對象，即使是他這樣的貴族也不可避免地對此類信息毫無瞭解。
+
+他可不是什麼貴族，不是那種——好吧，非要這麼說的話也沒錯，但「在戰爭中感染礦石病的烏薩斯貴族，放棄了家族繼承權之後，獨自來到羅德島上接受治療」這種說法到底是誰編出來的？多關注病人本身，少傳些無聊的八卦！
+——華法琳
+
+不必刻意阻止這些流言。如果沒有他，烏薩斯困局最終收場的方式極有可能更為慘烈，更不用說，無論過去如何，他如今的身份都是病人。在正常的觀察與治療之外，儘量避免讓他與幹員國度接觸即可。
+——凱爾希
+
+這位「貴族」，他改革稅制，裁撤「統帥」名目以削弱軍權，也嘗試了改善感染者生存狀況……他做了那麼多都沒能挽救帝國的衰頹，也沒能徹底宣判它的死刑，大概也想不到一紙小小的法案，會既成為加速帝國毀滅的關鍵一環，也成為羅德島決心冒著風險收留他的原因之一吧。
 ——Raidian` },
-  { name: "Archive File 2", zh: "档案资料二",
+  { name: "Archive File 2", zh: "档案资料二", zhT: "檔案資料二",
     en: `[Interview Record]
 You should know that the wound that caused his Oripathy infection is on the calf of his right leg, extending all the way to both sides of the ankle. After the first physical examination, that series of wounds repeatedly became inflamed and even split open several times. Yet when asked about the cause, he always said it was from not paying attention during training, caused by moving too vigorously. But it doesn't look that way to me—wounds split open by muscle tearing wouldn't have that kind of bleeding at the edges from chafing first.
 
@@ -840,8 +777,40 @@ Male voice: Hmph... you're right. I will.`,
 （沉默）
 男声：即使我连鞋带也不会系？
 女声：我也不会啊？这没什么妨碍吧。换一双没有鞋带的鞋子不就行了？
-男声：哼……你说得对。我会的。` },
-  { name: "Archive File 3", zh: "档案资料三",
+男声：哼……你说得对。我会的。`, tw: `【訪談記錄】
+你應該知道，導致他感染礦石病的傷口在他右腿的小腿上，一直延伸到腳踝兩邊。第一次體檢之後，那一串傷口又反覆有過好幾次發炎甚至開裂的情況，然而問他原因，卻總說是訓練的時候沒注意，動作太大造成的。可我看著不像，肌肉撕扯造成的傷口開裂並不會出現那種邊緣先磨出血的狀況。
+對，這就是為什麼我會跟蹤他。雖然已經不用在總部四處走動時像防賊一樣盯著他了，但作為醫生，觀察和了解仍有必要。……是，我知道他是誰，也知道你為什麼要這麼問，可這重要嗎？對我來說，他現在就是個不配合醫生的麻煩病人，這比什麼都讓人生氣。
+扯遠了。總之，我跟蹤了他兩天，終於確定了傷口發炎和開裂的真正原因：他的鞋子。我不知道是什麼原因導致他堅持要穿這樣一雙疑似並不合腳的鞋，也不知道為什麼這雙鞋的鞋帶總是繫不緊，要鬆開，更不知道他為什麼不能及時在路上停下來，先把鞋帶繫好。一切都致使他時常處於必須艱難地、裝作無事發生地以一種必定會磨腳的姿勢繼續行走的狀況中。我推測這反映了某種心理問題，也許這雙鞋是來自某人的禮物，也許他是在用這個方式懲罰自己——總之，我會找時間和他談談。
+當然，是在得到老師允許的前提下。
+
+【語音記錄】
+（電子雜音）
+女聲：你為什麼不和其他人坐在一起？
+（沉默）
+女聲：從前你的話要更多些。
+男聲：我只是不知道該說什麼。
+女聲：你可以說，「請別坐在這裡」，「請讓我一個人安靜地待著」，這樣的話。
+男聲：請讓我一個人安靜地待著。
+女聲：可是我已經坐下了。
+男聲：好吧，至少這次你看著很高興。而正好，我也沒有什麼能寬慰你的話。
+女聲：我高興，是因為我又遇見了你，雖然我已經不知道該怎麼稱呼你。而且，索尼婭她們讓我最好不要和你搭話。
+男聲：你應該聽索尼婭的。
+女聲：也許吧。
+（沉默）
+女聲：你的鞋帶，為什麼是散開的？
+男聲：因為我總是繫不好。我從不知道這麼微小的事也能這麼複雜。
+女聲：原來你也不會繫鞋帶呀。
+男聲：……什麼？
+女聲：我也不會繫鞋帶，所以我總是穿這種只需要貼起來的鞋子。我不知道它叫什麼，但也許回頭我可以幫你問問我媽媽。
+男聲：你……
+女聲：這種時候，你可以說，「謝謝」。
+男聲：……謝謝。
+女聲：不用謝！哦，對了。我坐下來，是想跟你說，我會保守你的秘密，但這不妨礙我向其他人宣佈，你已經成為了更多人的英雄。我在卡托加區沒有說完的話，就是真的。
+（沉默）
+男聲：即使我連鞋帶也不會繫？
+女聲：我也不會啊？這沒什麼妨礙吧。換一雙沒有鞋帶的鞋子不就行了？
+男聲：哼……你說得對。我會的。` },
+  { name: "Archive File 3", zh: "档案资料三", zhT: "檔案資料三",
     en: `[Excerpts from Operator Tocka's diary, with his permission]
 
 ■ Month ■ Day
@@ -911,8 +880,27 @@ Obviously, life in Ursus is never happy; almost everyone faces inescapable hards
 
 ■月■日
 那位叫裂响的干员，似乎是来自泽尔格勒的难民。当初，我只接到一页报告，上面连半张纸都没能填满，就将泽尔格勒的灾难总结陈词。他们的去向无人照管，最后竟是整合运动与罗德岛提供了生路……
-显然，生活在乌萨斯从不幸福，几乎所有人都面临着不可逃离的困苦，只是这困苦或短或长，或细微或庞大罢了。而如今她脸上似乎有了一股矫健的生气，至少，这很好。` },
-  { name: "Archive File 4", zh: "档案资料四",
+显然，生活在乌萨斯从不幸福，几乎所有人都面临着不可逃离的困苦，只是这困苦或短或长，或细微或庞大罢了。而如今她脸上似乎有了一股矫健的生气，至少，这很好。`, tw: `【幹員凍河的日記，經本人許可後摘錄部分】
+■月■日
+白天，聽到有人在討論烏薩斯的新稅收政策，口音像是卡西米爾人。「年收入兩千切爾文以下免稅」，「劃分了非常細緻的收入檔次」……總結起來，就是越窮的人越少交，越富的人越多交。
+我曾經也想進行類似程度的稅收制度調整，再將部分稅金用於改善非城市居民生活，最後卻總是止步於討論。畢竟，彼時站在那張桌子周圍的人都認為，除了最赤貧、最不可創造出價值的一部分國民之外，幾乎沒有人會支持這樣的政策，也沒有人會願意拿出自己的金錢，去接濟另一部分素不相識的傢伙，即使他們同為烏薩斯人。
+然而，圖林他們卻真的踏出了這一步……究竟是怎麼做到的呢？
+
+■月■日
+特里波列夫家的那個孩子來過了，給我帶來了一些烏薩斯本地的報紙。看上去，還有許多不安分的貴族，從審判中僥倖活下來後，就立刻選擇投奔奧姆斯卡了。
+可現在已經不是那個誰手中有武力，誰就能掌握權力的時代了。看不清這點的人，只會被這份短視所毀滅，或早或晚。
+
+■月■日
+食堂裡好像有人在過生日，會拉著路過的人錄製生日祝福，報酬是一塊奶油蛋糕。我沒有吃過這種純然的、享受一般的食物，它竟然不是甜的。
+好吧，也有一點甜。我幾乎忘了人們大都會對誕生日或命名日進行專門的慶祝，鑑於我自己的命名日紀念從七歲開始就與通常在同一天舉辦的冬季舞會合併了……這大概也情有可原。
+
+■月■日
+張弓時肩膀下沉發力，節省力氣的同時，可以減少對關節的磨損。在訓練場裡教導我們的人說，應該把這當成本能去學習和適應。如果是我曾經的老師，她大概只會說，因為這樣的姿態更為優美，也更能命中目標。
+
+■月■日
+那位叫裂響的幹員，似乎是來自澤爾格勒的難民。當初，我只接到一頁報告，上面連半張紙都沒能填滿，就將澤爾格勒的災難總結陳詞。他們的去向無人照管，最後竟是整合運動與羅德島提供了生路……
+顯然，生活在烏薩斯從不幸福，幾乎所有人都面臨著不可逃離的困苦，只是這困苦或短或長，或細微或龐大罷了。而如今她臉上似乎有了一股矯健的生氣，至少，這很好。` },
+  { name: "Archive File 4", zh: "档案资料四", zhT: "檔案資料四",
     en: `[Confidential File]
 (The content in the file that is explicitly related to the "Saint Fool" and its rituals has been thoroughly sealed after review by the Medical Department, the HR Department, the Elite Operators, and the Doctor. The following is an excerpt of the publicly releasable portions, kept on file only.)
 
@@ -1020,8 +1008,43 @@ Furthermore, I must point out that if even any tiny part of these memories is re
 
 他记忆的混乱程度远超我们的预估，邪魔对人的认知究竟能造成怎样的影响，的确是一个未解之谜。不过，他在这种情况下还能意识到出现问题，并选择向我们寻求帮助，已经足够反映他自身的坚韧。
 并且，我必须指出，这些记忆中有哪怕任何一点真实的部分，都将令事实变得非常可悲。因为如果说“坍缩”意味着无可挽回的陷落，那这被扭曲为邪魔的存在，它身上哪怕有一丝一毫能使人深陷其中的缘由，可能都是它曾深爱某人，或为人所爱的凭依。
+——Mantra`, tw: `【機密檔案】
+（檔案中明確與「聖愚」及其儀式相關的內容已經由醫療部、人事部、精英幹員與博士多方審閱後徹底封存，此處摘錄部分可公開內容，僅作留檔）
+
+項目名稱：特殊醫療援助-思維梳理-記憶深潛
+申請原因：患者自述，近期出現得越發頻繁的、彼此之間甚至可能產生衝突的記憶，已經嚴重影響他的正常生活。希望能借助第三方手段，減輕混亂的症狀。
+補充說明：患者同意自行承擔使用該療法所可能產生的一切後果。
+申請批覆：已核准，同意在凱爾希醫生及精英幹員Mantra的全程監控下，對患者進行笞心魔的變體儀式觸診。
+申請人：幹員凍河
+執行人：■■■
+
+第一次觸診。患者全程未表現出明顯的不適。夏季，蟬鳴，深綠色的烏薩斯風格宮殿建築，環繞宮殿的蔥鬱闊葉林，兩個穿梭其中的孩子。兩人面容相似，年齡相似，但其中一人明顯相對瘦小。除笑聲之外，交談內容模糊不清。回憶結束。需要注意：此段記憶並非第一人稱視角。
+第二次觸診。患者在後半段表現出一定的不適，右腿發生短暫抽搐，持續約二十秒。觸診並未立即終止。闊葉林上開始長出不符合現實規律的果實，呈現圓形，青色或是紅色，類似蘋果。果實墜地，發生腐爛，四周蔓延黑色的霧氣。回憶結束。
+……
+第五次觸診。患者在開始就表現出明顯的不適，觸診立即終止。
+第六次觸診。患者全程表現出輕微但可承受的不適。新的場景出現，昏暗的室內，紅色絨毯，血。苦杏仁香精的氣味，一雙乾枯的手。衣衫襤褸、面目模糊的人。部分對話如下：
+「您感覺好些了嗎？」
+「從沒感覺這麼好過。」
+「看來，您已經完全適應了。」
+「是的，我適應了。」
+「其實那孩子也像您一樣堅強。」
+「……不，她還遠不足夠。我請求您，放過她……」
+「請您先休息吧。我會再來。」
+回憶結束。
+……
+第十次觸診。患者僅在開始時表現出輕微的不適。深紅色的廳堂，黑色和白色衣服的人，站在身前的許多陌生面孔。握緊的雙手，沉重的、過長的手杖。部分對話如下：
+「維特。」
+「■■，我在。」
+「上前來，站到我的身邊。」
+「您是說——」
+「上前來。不要再讓我說第二次。」
+……
+第十三次觸診，也是最後一次。患者並未表現出明顯的不適。羅德島幹員宿舍，淺色信封上貼著烏薩斯風景郵票，打開來是一張空白信件，沒有落款。重複此動作數次。回憶結束。
+
+他記憶的混亂程度遠超我們的預估，邪魔對人的認知究竟能造成怎樣的影響，的確是一個未解之謎。不過，他在這種情況下還能意識到出現問題，並選擇向我們尋求幫助，已經足夠反映他自身的堅韌。
+並且，我必須指出，這些記憶中有哪怕任何一點真實的部分，都將令事實變得非常可悲。因為如果說「坍縮」意味著無可挽回的陷落，那這被扭曲為邪魔的存在，它身上哪怕有一絲一毫能使人深陷其中的緣由，可能都是它曾深愛某人，或為人所愛的憑依。
 ——Mantra` },
-  { name: "Promotion Record", zh: "晋升记录",
+  { name: "Promotion Record", zh: "晋升记录", zhT: "晉升記錄",
     en: `Tocka has gone off to carry out his first formal field mission.
 
 Of course, it was a mission specially selected for him after several "negotiations" between you and Kal'tsit. The mission content was simple: escort a batch of new suppressants to a designated location—and the mission location was Londinium. Tocka accepted it gladly.
@@ -1049,48 +1072,53 @@ Seven days later, you received another postcard. On the front was a photo of wha
 出于谨慎，你还是提前致信了伦蒂尼姆那位尊敬的议长，即使出入境的人员名单及商品名录迟早会放上她的办公桌。你想象着冻河会如何看待一座从战争和灾难中新生的城市，一个曾经辉煌的国度陷落过的首都，他又会作何感想，能否从中重振精神……然后，冻河就回来了。他礼貌地向你致谢和汇报，又礼貌地离开了你的办公室。你甚至不太记得中间究竟过去了几天。
 五天后，你收到了一张明信片，正面贴着冻河站在圣王会西部大堂门前，看起来像是游客照的照片，背面只有一个签名。
 七天后，你收到了另一张明信片，正面贴着的照片上，是一片看起来像荒野的地方，不远处，一条不知名的小河正缓缓流淌。你照旧翻到背面，看到几行娟秀的花体字：
-“在伦蒂尼姆时，我想象着圣骏堡如今的模样，竟一秒多余的时间也待不下去，匆匆离开了。回总部的路上，我们经过了这条小河，路过的信使告诉我，这条河流从更北的地方淌下来，不久前才刚刚解冻。‘总是很晚，’她这样描述，‘不过，也总是会解冻的。’……是啊，我想，河流总会解冻的。如果还有下次，我想回去，亲眼看看。”` },
+“在伦蒂尼姆时，我想象着圣骏堡如今的模样，竟一秒多余的时间也待不下去，匆匆离开了。回总部的路上，我们经过了这条小河，路过的信使告诉我，这条河流从更北的地方淌下来，不久前才刚刚解冻。‘总是很晚，’她这样描述，‘不过，也总是会解冻的。’……是啊，我想，河流总会解冻的。如果还有下次，我想回去，亲眼看看。”`, tw: `凍河去執行他第一次正式的外勤任務了。
+當然，是在你和凱爾希的數次「協商」之後，特別為他選定的任務。任務內容簡單，是護送一批新的抑制劑到指定地點，任務地點，則是倫蒂尼姆。凍河欣然接受了。
+出於謹慎，你還是提前致信了倫蒂尼姆那位尊敬的議長，即使出入境的人員名單及商品名錄遲早會放上她的辦公桌。你想像著凍河會如何看待一座從戰爭和災難中新生的城市，一個曾經輝煌的國度陷落過的首都，他又會作何感想，能否從中重振精神……然後，凍河就回來了。他禮貌地向你致謝和彙報，又禮貌地離開了你的辦公室。你甚至不太記得中間究竟過去了幾天。
+五天後，你收到了一張明信片，正面貼著凍河站在聖王會西部大堂門前，看起來像是遊客照的照片，背面只有一個簽名。
+七天後，你收到了另一張明信片，正面貼著的照片上，是一片看起來像荒野的地方，不遠處，一條不知名的小河正緩緩流淌。你照舊翻到背面，看到幾行娟秀的花體字：
+「在倫蒂尼姆時，我想像著聖駿堡如今的模樣，竟一秒多餘的時間也待不下去，匆匆離開了。回總部的路上，我們經過了這條小河，路過的信使告訴我，這條河流從更北的地方淌下來，不久前才剛剛解凍。『總是很晚，』她這樣描述，『不過，也總是會解凍的。』……是啊，我想，河流總會解凍的。如果還有下次，我想回去，親眼看看。」` },
 ];
 // ===== VOICE LINES: paste between the backticks =====
 const VOICE = [
-  { name: "Appointed as Assistant", zh: "任命助理", en: `I will not attempt to pry into any confidential matters here. That Rhodes Island has taken me in is already enough to make me grateful. So, please forgive me for being... truly unable to help with those matters on your desk that urgently need handling. Mm, please rely on yourself. I will be here, cheering you on.`, ko: `이곳의 어떤 기밀도 엿보려 하지 않겠습니다. 로도스 아일랜드가 저를 받아 준 것만으로도 이미 충분히 감사하니까요. 그러니 당신의 책상 위에 쌓인 그 시급한 일들에는…… 도저히 힘이 되어 드릴 수 없는 점, 양해해 주십시오. 음, 부디 자력으로 해내시길. 저는 여기서 응원하고 있겠습니다.`, cn: `我不会试图窥探这里的任何机密，罗德岛能收留我，已经足够令我感激。所以，请原谅我对您桌上那些亟待处理的事项……实在无能为力。嗯，请自食其力吧。我会在这里，为您鼓劲加油。` },
-  { name: "Talk 1", zh: "交谈1", en: `You've called me by the wrong name again. But it doesn't matter. In Ursus, when a snowfall comes down, the snowflakes fall on countless people named Fyodor, and I am merely one of them. ...What an obvious fact, yet it took me nearly thirty years to understand it.`, ko: `또 잘못 부르셨군요. 하지만 괜찮습니다. 우르수스에 눈이 한 번 내리면, 눈송이는 표도르라는 이름을 가진 수많은 사람들 위로 떨어지지요. 저 역시 그중 하나일 뿐입니다. ……이토록 명백한 사실인데, 그걸 깨닫는 데 저는 30년 가까이 걸렸습니다.`, cn: `您又叫错了。不过，也没关系。在乌萨斯，一场雪落下来，雪花会砸在无数个名叫费奥多尔的人身上，而我也只是其中之一。……多么明显的事实啊，可我却花了将近三十年，去明白这一点。` },
-  { name: "Talk 2", zh: "交谈2", en: `Just now I seemed to have seen in the corridor... mm, someone from the Medical Department came by? All right, please don't tell them I'm here. I'm not avoiding the examination—I just need some more time, just as you needed time before deciding to tell me the truth. That was the Emperor's Blades, right?`, ko: `방금 복도에서 본 것 같은데…… 음, 의료부 사람이 다녀갔다고요? 알겠습니다. 제가 여기 있다는 건 말하지 말아 주십시오. 검사를 피하는 게 아니라, 아직 시간이 조금 더 필요할 뿐입니다. 당신이 제게 진실을 말하기로 결심하는 데에도 시간이 필요한 것처럼요. 그건 황제의 칼날이었지요?`, cn: `刚才我似乎在走廊上看见了……唔，是医疗部的人来过了？好的，请不要告诉他们我在这里。我不是在逃避检查，只是还需要一些时间，就像您决定告诉我真相也需要时间。那是内卫，对吗？` },
-  { name: "Talk 3", zh: "交谈3", en: `"If I could still grow old, I would spend all my sleepless nights reading, letting those words and phrases flow past my eyes like a river lapping against worn-smooth stones"... Hmph, of course I can die of old age peacefully—provided I'm not startled like this by you every time I'm deep in thought.`, ko: `“만약 내가 아직 늙어 갈 수 있다면, 잠들지 못하는 모든 밤을 책 읽는 데 쓰리라. 반들반들하게 닳은 돌에 강물이 부딪치듯, 그 글귀들이 눈 속으로 흘러가게 하리라”…… 흥, 물론 저는 무사히 늙어 죽을 수 있습니다. 생각에 잠길 때마다 당신이 이렇게 놀라게 하지만 않는다면 말이지요.`, cn: `“如果我还能老去，我将用所有失眠的夜晚去读书，让那些词句像河流拍打着磨得光亮的石头一样，在眼里淌过”……哼，我当然能够顺利地老死，前提是不会每次在沉思时都被您这样惊吓。` },
-  { name: "Talk after Promotion 1", zh: "晋升后交谈1", en: `Anyone can see that this bow is not a weapon that fits comfortably in the hand. It is merely a tool I am reasonably good at using—I use it as a farmer uses a hoe, as a miner uses a long pick. Times change, and I must use it to earn for myself a piece of... soil to live on.`, ko: `누가 보아도 이 활은 손에 잘 맞는 무기가 아닙니다. 그저 제가 그럭저럭 다룰 줄 아는 도구일 뿐이지요. 농부가 괭이를 쓰고 광부가 곡괭이를 쓰듯, 저는 이것을 씁니다. 세상도 시대도 바뀌었으니, 저는 이것으로 스스로 일구어 내야 합니다. 제가…… 살아갈 한 뙈기의 땅을.`, cn: `任何人都看得出来，这把弓并不是称手的武器。它只是一件我还算擅长的工具，我使用它，正如农人使用锄头，矿工使用长镐。世易时移，我必须用它为自己挣得一片……生活的土壤。` },
-  { name: "Talk after Promotion 2", zh: "晋升后交谈2", en: `When I was young, I once thought Ursus needed me. Later, I thought it was I who needed Ursus. And now, I know both of those were wrong. Ursus existed before I was born, and it will still exist after I die. All along, I have been neither her master nor her prisoner.`, ko: `젊었을 때는 우르수스에 제가 필요하다고 생각했습니다. 나중에는 제게 우르수스가 필요한 것이라 생각했지요. 그리고 지금은, 둘 다 틀렸다는 것을 압니다. 우르수스는 제가 태어나기 전에도 존재했고, 제가 죽은 뒤에도 여전히 존재할 겁니다. 저는 줄곧 그녀의 주인도, 그녀의 죄수도 아니었습니다.`, cn: `年轻时，我曾以为乌萨斯需要我。后来，我以为是我需要乌萨斯。而现在，我知道这些都错了。乌萨斯在我出生前就存在，在我死后也仍会存在。一直以来，我都既不是她的主人，也并非她的囚徒。` },
-  { name: "Talk after Trust Increase 1", zh: "信赖提升后交谈1", en: `Doctor, have you heard this saying? Once people suffer for a long time, they begin to get used to it—they even become reluctant to leave that suffering behind. Whoever said that probably thought himself damned insightful! Yet he fails to see that people struggle amid suffering only because Mother Ursus has long been beyond cure.`, ko: `박사님, 이런 말을 들어 보셨습니까? 사람은 고통을 오래 겪다 보면 거기에 익숙해지고, 심지어 그 고난을 떠나기 아쉬워하게 된다는 말. 그런 소리를 한 자는 아마 자기가 빌어먹게도 통찰력이 넘친다고 여겼겠지요! 사람들이 고난 속에서 몸부림치는 까닭은 그저 어머니 우르수스의 병이 이미 오래전에 골수까지 스며들었기 때문이라는 것도 보지 못하면서.`, cn: `博士，您听过这种说法吗？人一旦受苦久了，就会开始习惯，甚至舍不得离开这种苦难。说这话的人大约以为自己天杀的富有洞见！却看不见人们在苦难中挣扎，只是因为乌萨斯母亲早已病入膏肓。` },
-  { name: "Talk after Trust Increase 2", zh: "信赖提升后交谈2", en: `No need to hide it, Doctor. I know that is Vit's letter. Even my being able to arrive here safely—that too bears his hand in it, doesn't it. No, there's no need to show it to me. Whatever you think in it relates to "me" is probably addressed to the abdicated emperor, not to me.`, ko: `숨기실 필요 없습니다, 박사님. 위트의 편지라는 걸 알고 있으니까요. 제가 이곳에 무사히 올 수 있었던 것도 그가 손을 써 준 덕분이겠지요. 아니요, 보여 주지 않으셔도 됩니다. 그 안에 “저”와 관련된 내용이 있다고 생각하시더라도, 그건 아마 퇴위한 황제에게 전하는 말이지, 제게 하는 말은 아닐 겁니다.`, cn: `不用藏了，博士，我知道那是维特的信。就连我能平安来到这里，其中也有他的手笔吧。不，不用给我看了。无论您认为其中有什么与“我”相关的内容，大概都是对退位皇帝的寄语，而不是对我。` },
-  { name: "Talk after Trust Increase 3", zh: "信赖提升后交谈3", en: `Family—a distant word, now further veiled in blood. Mm, you were not there, Doctor. So you do not know how I was reunited with her, and how I parted from her once again. But fortunately you were not there, too—only so can I tell you of it like this, as if... like a friend.`, ko: `가족. 아득한 단어지요. 이제는 피비린내까지 한 겹 드리웠습니다. 네, 당신은 그곳에 없었습니다, 박사님. 그러니 제가 그녀와 어떻게 재회했는지, 또 어떻게 다시 영영 작별했는지 모르시겠지요. 하지만 당신이 그곳에 없어서 다행이기도 합니다. 덕분에 이렇게 털어놓을 수 있으니까요. 마치…… 친구처럼.`, cn: `家人，遥远的词语，如今更是蒙上一层血腥。嗯，您不在那里，博士。所以您不知道我如何与她重逢，又如何与她再次诀别。可也幸好您不在那里，我才能这样和您诉说，就像……朋友一般。` },
-  { name: "Idle", zh: "闲置", en: `Back when I was so busy that I had no time to return to my sleeping quarters to rest, was my sleeping posture also this... hard to describe?`, ko: `예전에 침전으로 돌아가 쉴 틈도 없이 바빴을 때, 제 자는 모습도 이렇게…… 뭐라 형언하기 어려웠을까요?`, cn: `从前我忙到来不及回寝宫歇息的时候，睡姿也会这样令人……难以形容吗？` },
-  { name: "Onboard", zh: "干员报到", en: `Doctor, is it only you here right now? Good. Please set aside all prior perceptions you have of me, and from now on, I hope you can address me using only the code name on that paper as much as possible. "Tocka," yes.`, ko: `박사님, 지금 이곳에는 당신뿐이지요? 좋습니다. 지금까지 머릿속에 있던 저에 관한 모든 인식은 버려 주십시오. 그리고 앞으로는 되도록 그 종이에 적힌 코드네임으로만 저를 불러 주셨으면 합니다. “토스카”, 그렇습니다.`, cn: `博士，现在这里只有您，对吗？很好。请抛去先前头脑中有关我的所有认知吧，之后，希望您能尽量只用那张纸上的代号来称呼我。“冻河”，是的。` },
-  { name: "Watching Battle Record", zh: "观看作战记录", en: `Videotapes—I still know how to play them. After all, those screened recordings were probably one of the only ways I could learn about the outside world without leaving Grypherburg or even the palace.`, ko: `비디오테이프라면, 저도 재생하는 법 정도는 압니다. 그 선별된 영상들은 아마 그리퍼부르크를, 아니 황궁조차 떠나지 않고 제가 바깥세상을 알 수 있는 몇 안 되는 방법 중 하나였으니까요.`, cn: `录像带，我还是知道怎么播放的。毕竟那些被筛选过的影像，大概是在不离开圣骏堡乃至皇宫的情况下，我能了解外界的仅有途径之一。` },
-  { name: "Promotion 1", zh: "精英化晋升1", en: `Most of those award ceremonies I once presided over were just formalities—many of those people's positions had even been decided when they were born. It seems that, at least, this is not how Rhodes Island operates.`, ko: `예전에 제 손을 거쳐 간 서훈식은 대부분 형식에 지나지 않았습니다. 그중 많은 이들의 자리는 심지어 태어날 때부터 이미 정해져 있었지요. 보아하니, 적어도 로도스 아일랜드는 그런 식으로 돌아가지 않는 모양이군요.`, cn: `我曾经手的那些授勋仪式，大都只是走个过场，其中许多人的位置，甚至在他们出生时就已经被决定了。看来，至少这不是罗德岛的运作方式。` },
-  { name: "Promotion 2", zh: "精英化晋升2", en: `I drafted several oaths, and tore them all up. Because I am neither a soldier nor a hero, and I cannot even say I have the confidence and courage to devote everything. But, Doctor, as long as you still need me, I will be here.`, ko: `선서문을 몇 편 써 보았지만, 전부 찢어 버렸습니다. 저는 군인도 영웅도 아니고, 모든 것을 바칠 자신과 담력이 있다고조차 말할 수 없으니까요. 하지만 박사님, 당신이 필요로 하시는 한, 저는 이곳에 있겠습니다.`, cn: `我起草过几篇宣誓词，又全都撕掉了。因为我既不是军人，也不是英雄，甚至不能说有底气和胆量奉献一切。但，博士，只要您还需要，我就会在这里。` },
-  { name: "Added to Squad", zh: "编入队伍", en: `I hope this skill will prove useful.`, ko: `부디 이 기예가 쓸모가 있기를 바랍니다.`, cn: `但愿这份技艺能派上用场。` },
-  { name: "Appointed as Squad Leader", zh: "任命队长", en: `Are you certain?`, ko: `확실하십니까?`, cn: `您确定吗？` },
-  { name: "Depart", zh: "行动出发", en: `All troops, listen—uh, no, just—let us set out.`, ko: `전군, 들으—— 어, 아닙니다, 그냥…… 출발합시다.`, cn: `全军听——呃，不，就只是，让我们出发吧。` },
-  { name: "Begin Operation", zh: "行动开始", en: `Why have they come to this?`, ko: `저들은 어쩌다 이 지경에 이르렀는가?`, cn: `他们因何至此？` },
-  { name: "Selecting Operator 1", zh: "选中干员1", en: `I will not hold back.`, ko: `봐주지 않겠습니다.`, cn: `我不会手软。` },
-  { name: "Selecting Operator 2", zh: "选中干员2", en: `I am ready.`, ko: `준비됐습니다.`, cn: `我准备好了。` },
-  { name: "Deployment 1", zh: "部署1", en: `Arrived at the designated position.`, ko: `지정된 위치에 도착했습니다.`, cn: `已抵达指定位置。` },
-  { name: "Deployment 2", zh: "部署2", en: `I am still adapting to the environment.`, ko: `아직 환경에 적응하는 중입니다.`, cn: `我还在适应环境。` },
-  { name: "In Battle 1", zh: "作战中1", en: `"May the deep forest open the way for me."`, ko: `“울창한 숲이 나를 위해 길을 열어 주기를.”`, cn: `“愿密林为我开路。”` },
-  { name: "In Battle 2", zh: "作战中2", en: `"May the morning wind carry my call."`, ko: `“새벽바람이 나를 위해 부름을 전해 주기를.”`, cn: `“愿晨风为我传呼。”` },
-  { name: "In Battle 3", zh: "作战中3", en: `"May the beasts follow their old paths."`, ko: `“뭇짐승이 저마다의 옛길을 따라가기를.”`, cn: `“愿群兽循其旧途。”` },
-  { name: "In Battle 4", zh: "作战中4", en: `...Not fleeing in panic, not rushing in flight.`, ko: `……두려움에 놀라, 황급히 달아나는 일 없이.`, cn: `……不因惊惧，而奔逃仓促。` },
-  { name: "4-star Result", zh: "完成高难行动", en: `Your calculations always make me secretly glad—and secretly regretful—that I never truly stood on the opposite side of Rhodes Island.`, ko: `당신의 계산을 볼 때마다, 제가 정말로 로도스 아일랜드의 맞은편에 서 본 적이 없다는 사실에 남몰래 안도하면서도, 또 남몰래 아쉬워하게 됩니다.`, cn: `您的计算总是让我暗自庆幸，也暗自遗憾，自己不曾真的站到过罗德岛的对立面。` },
-  { name: "3-star Result", zh: "3星结束行动", en: `I like the moment the arrow leaves the string. At least from that instant until it hits the target, that arrow is free.`, ko: `저는 화살이 시위를 떠나는 순간을 좋아합니다. 적어도 그 순간부터 표적에 꽂히기 전까지, 그 화살은 자유로우니까요.`, cn: `我喜欢箭矢离弦的瞬间，至少从那一刻到击中目标之前，那支箭是自由的。` },
-  { name: "Sub 3-star Result", zh: "非3星结束行动", en: `I will go back and help you review it.`, ko: `돌아가서 복기를 도와드리겠습니다.`, cn: `我会回去帮您复盘。` },
-  { name: "Operation Failure", zh: "行动失败", en: `It's all right, there is still tomorrow. At least... we still have tomorrow.`, ko: `괜찮습니다, 아직 내일이 있으니까요. 적어도…… 우리에겐 아직 내일이 있습니다.`, cn: `没关系，还有明天。至少……我们还有明天。` },
-  { name: "Assigned to Facility", zh: "进驻设施", en: `The layout here... feels very familiar...`, ko: `이곳의 꾸밈새, 무척 익숙하군요……`, cn: `这里的布置，很熟悉……` },
-  { name: "Tap", zh: "戳一下", en: `...Damn it! Wait—sorry, that was not directed at you.`, ko: `……젠장! 잠깐, 죄송합니다. 당신에게 한 말이 아닙니다.`, cn: `……该死！等等，抱歉，这并不针对您。` },
-  { name: "Trust Tap", zh: "信赖触摸", en: `It seems you were looking for me.`, ko: `보아하니, 저를 찾고 계셨군요.`, cn: `看来，您是在找我。` },
-  { name: "Title", zh: "标题", en: `Arknights.`, ko: `명일방주.`, cn: `明日方舟。` },
-  { name: "New Year's Blessing", zh: "新年祝福", en: `I am not sure what New Year customs Rhodes Island has, so I only gathered some juniper branches to decorate that little fir tree in the cafeteria. Yes, I am used to preparing early. If you have no other questions, would you like to come over with me, Doctor?`, ko: `로도스 아일랜드에 어떤 새해 풍습이 있는지 잘 몰라서, 식당에 있는 그 조그만 전나무를 장식할 노간주나무 가지만 조금 주워 왔습니다. 네, 저는 일찍 준비해 두는 게 습관이라서요. 더 물으실 것이 없다면, 저와 함께 가시겠습니까, 박사님?`, cn: `我不确定罗德岛有什么关于新年的习俗，所以只捡了一些杜松枝，用来装饰食堂里那棵小小的冷杉。是的，我习惯早做准备。如果您没有其他的问题了，要和我一起过去吗，博士？` },
-  { name: "Greeting", zh: "问候", en: `The documents are in a mess again, Doctor. Never mind—if you need it, simply organizing them is still something I can do.`, ko: `서류가 또 어질러졌군요, 박사님. 됐습니다. 필요하시다면, 정리하는 정도는 저도 할 수 있으니까요.`, cn: `文件又乱了，博士。罢了，如果您需要的话，只是整理一下它们，我还是可以做到的。` },
-  { name: "Birthday", zh: "生日", en: `I thought that, as an important figure of Rhodes Island, you would have a grand birthday ceremony and would not lack for gifts... Waiting for me? But I have nothing to give, Doctor. If you truly want something, then all I can offer is worthless confession—or rather, a sincere heart.`, ko: `로도스 아일랜드의 중요 인물이시니, 성대한 생일 의식이 열리고 선물도 부족하지 않으실 거라 생각했습니다만…… 저를 기다리셨다고요? 하지만 저는 드릴 수 있는 게 없습니다, 박사님. 정 원하신다면, 제가 드릴 수 있는 것은 가치 없는 고백뿐입니다. 아니, 진심 하나라고 해야 할까요.`, cn: `我以为，身为罗德岛的重要人物，您会有盛大的生日典礼，也不会缺少礼物……在等我？可我送不出什么，博士。如果您实在想要，那我能给出的也只有无价值的剖白，或者说，一颗真心。` },
-  { name: "Anniversary Celebration", zh: "周年庆典", en: `"We shall sing and love, happiness will descend upon the world. All, all people will welcome that day." Today I heard this prayer over the broadcast—there was no Saint Fool in it, no Emperor—only a pure vision. Mm, let us go out and walk a little, Doctor.`, ko: `“우리는 노래하고 사랑하리니, 행복이 이 세상에 내려오리라. 모든, 모든 사람이 그날을 맞이하리라.” 오늘 방송에서 이 기도문을 들었습니다. 그 안에는 유로지비도, 황제도 없었습니다. 오직 순수한 소망뿐이었지요. 음, 잠시 나가서 걸읍시다, 박사님.`, cn: `“我们将歌唱与热爱，幸福会降临人间。所有所有的人，都将迎来那一天。”今天，我从广播里听到这段祷词，里面没有圣愚，没有皇帝——只有纯洁的愿景。嗯，让我们稍微出去走走吧，博士。` },
+  { name: "Appointed as Assistant", zh: "任命助理", zhT: "任命助理", en: `I will not attempt to pry into any confidential matters here. That Rhodes Island has taken me in is already enough to make me grateful. So, please forgive me for being... truly unable to help with those matters on your desk that urgently need handling. Mm, please rely on yourself. I will be here, cheering you on.`, ko: `이곳의 어떤 기밀도 엿보려 하지 않겠습니다. 로도스 아일랜드가 저를 받아 준 것만으로도 이미 충분히 감사하니까요. 그러니 당신의 책상 위에 쌓인 그 시급한 일들에는…… 도저히 힘이 되어 드릴 수 없는 점, 양해해 주십시오. 음, 부디 자력으로 해내시길. 저는 여기서 응원하고 있겠습니다.`, cn: `我不会试图窥探这里的任何机密，罗德岛能收留我，已经足够令我感激。所以，请原谅我对您桌上那些亟待处理的事项……实在无能为力。嗯，请自食其力吧。我会在这里，为您鼓劲加油。`, tw: `我不會試圖窺探這裡的任何機密，羅德島能收留我，已經足夠令我感激。所以，請原諒我對您桌上那些亟待處理的事項……實在無能為力。嗯，請自食其力吧。我會在這裡，為您鼓勁加油。` },
+  { name: "Talk 1", zh: "交谈1", zhT: "交談1", en: `You've called me by the wrong name again. But it doesn't matter. In Ursus, when a snowfall comes down, the snowflakes fall on countless people named Fyodor, and I am merely one of them. ...What an obvious fact, yet it took me nearly thirty years to understand it.`, ko: `또 잘못 부르셨군요. 하지만 괜찮습니다. 우르수스에 눈이 한 번 내리면, 눈송이는 표도르라는 이름을 가진 수많은 사람들 위로 떨어지지요. 저 역시 그중 하나일 뿐입니다. ……이토록 명백한 사실인데, 그걸 깨닫는 데 저는 30년 가까이 걸렸습니다.`, cn: `您又叫错了。不过，也没关系。在乌萨斯，一场雪落下来，雪花会砸在无数个名叫费奥多尔的人身上，而我也只是其中之一。……多么明显的事实啊，可我却花了将近三十年，去明白这一点。`, tw: `您又叫錯了。不過，也沒關係。在烏薩斯，一場雪落下來，雪花會砸在無數個名叫費奧多爾的人身上，而我也只是其中之一。……多麼明顯的事實啊，可我卻花了將近三十年，去明白這一點。` },
+  { name: "Talk 2", zh: "交谈2", zhT: "交談2", en: `Just now I seemed to have seen in the corridor... mm, someone from the Medical Department came by? All right, please don't tell them I'm here. I'm not avoiding the examination—I just need some more time, just as you needed time before deciding to tell me the truth. That was the Emperor's Blades, right?`, ko: `방금 복도에서 본 것 같은데…… 음, 의료부 사람이 다녀갔다고요? 알겠습니다. 제가 여기 있다는 건 말하지 말아 주십시오. 검사를 피하는 게 아니라, 아직 시간이 조금 더 필요할 뿐입니다. 당신이 제게 진실을 말하기로 결심하는 데에도 시간이 필요한 것처럼요. 그건 황제의 칼날이었지요?`, cn: `刚才我似乎在走廊上看见了……唔，是医疗部的人来过了？好的，请不要告诉他们我在这里。我不是在逃避检查，只是还需要一些时间，就像您决定告诉我真相也需要时间。那是内卫，对吗？`, tw: `剛才我似乎在走廊上看見了……唔，是醫療部的人來過了？好的，請不要告訴他們我在這裡。我不是在逃避檢查，只是還需要一些時間，就像您決定告訴我真相也需要時間。那是內衛，對嗎？` },
+  { name: "Talk 3", zh: "交谈3", zhT: "交談3", en: `"If I could still grow old, I would spend all my sleepless nights reading, letting those words and phrases flow past my eyes like a river lapping against worn-smooth stones"... Hmph, of course I can die of old age peacefully—provided I'm not startled like this by you every time I'm deep in thought.`, ko: `“만약 내가 아직 늙어 갈 수 있다면, 잠들지 못하는 모든 밤을 책 읽는 데 쓰리라. 반들반들하게 닳은 돌에 강물이 부딪치듯, 그 글귀들이 눈 속으로 흘러가게 하리라”…… 흥, 물론 저는 무사히 늙어 죽을 수 있습니다. 생각에 잠길 때마다 당신이 이렇게 놀라게 하지만 않는다면 말이지요.`, cn: `“如果我还能老去，我将用所有失眠的夜晚去读书，让那些词句像河流拍打着磨得光亮的石头一样，在眼里淌过”……哼，我当然能够顺利地老死，前提是不会每次在沉思时都被您这样惊吓。`, tw: `「如果我還能老去，我將用所有失眠的夜晚去讀書，讓那些詞句像河流拍打著磨得光亮的石頭一樣，在眼裡淌過」……哼，我當然能夠順利地老死，前提是不會每次在沉思時都被您這樣驚嚇。` },
+  { name: "Talk after Promotion 1", zh: "晋升后交谈1", zhT: "晉升後交談1", en: `Anyone can see that this bow is not a weapon that fits comfortably in the hand. It is merely a tool I am reasonably good at using—I use it as a farmer uses a hoe, as a miner uses a long pick. Times change, and I must use it to earn for myself a piece of... soil to live on.`, ko: `누가 보아도 이 활은 손에 잘 맞는 무기가 아닙니다. 그저 제가 그럭저럭 다룰 줄 아는 도구일 뿐이지요. 농부가 괭이를 쓰고 광부가 곡괭이를 쓰듯, 저는 이것을 씁니다. 세상도 시대도 바뀌었으니, 저는 이것으로 스스로 일구어 내야 합니다. 제가…… 살아갈 한 뙈기의 땅을.`, cn: `任何人都看得出来，这把弓并不是称手的武器。它只是一件我还算擅长的工具，我使用它，正如农人使用锄头，矿工使用长镐。世易时移，我必须用它为自己挣得一片……生活的土壤。`, tw: `任何人都看得出來，這把弓並不是稱手的武器。它只是一件我還算擅長的工具，我使用它，正如農人使用鋤頭，礦工使用長鎬。世易時移，我必須用它為自己掙得一片……生活的土壤。` },
+  { name: "Talk after Promotion 2", zh: "晋升后交谈2", zhT: "晉升後交談2", en: `When I was young, I once thought Ursus needed me. Later, I thought it was I who needed Ursus. And now, I know both of those were wrong. Ursus existed before I was born, and it will still exist after I die. All along, I have been neither her master nor her prisoner.`, ko: `젊었을 때는 우르수스에 제가 필요하다고 생각했습니다. 나중에는 제게 우르수스가 필요한 것이라 생각했지요. 그리고 지금은, 둘 다 틀렸다는 것을 압니다. 우르수스는 제가 태어나기 전에도 존재했고, 제가 죽은 뒤에도 여전히 존재할 겁니다. 저는 줄곧 그녀의 주인도, 그녀의 죄수도 아니었습니다.`, cn: `年轻时，我曾以为乌萨斯需要我。后来，我以为是我需要乌萨斯。而现在，我知道这些都错了。乌萨斯在我出生前就存在，在我死后也仍会存在。一直以来，我都既不是她的主人，也并非她的囚徒。`, tw: `年輕時，我曾以為烏薩斯需要我。後來，我以為是我需要烏薩斯。而現在，我知道這些都錯了。烏薩斯在我出生前就存在，在我死後也仍會存在。一直以來，我都既不是她的主人，也並非她的囚徒。` },
+  { name: "Talk after Trust Increase 1", zh: "信赖提升后交谈1", zhT: "信賴提升後交談1", en: `Doctor, have you heard this saying? Once people suffer for a long time, they begin to get used to it—they even become reluctant to leave that suffering behind. Whoever said that probably thought himself damned insightful! Yet he fails to see that people struggle amid suffering only because Mother Ursus has long been beyond cure.`, ko: `박사님, 이런 말을 들어 보셨습니까? 사람은 고통을 오래 겪다 보면 거기에 익숙해지고, 심지어 그 고난을 떠나기 아쉬워하게 된다는 말. 그런 소리를 한 자는 아마 자기가 빌어먹게도 통찰력이 넘친다고 여겼겠지요! 사람들이 고난 속에서 몸부림치는 까닭은 그저 어머니 우르수스의 병이 이미 오래전에 골수까지 스며들었기 때문이라는 것도 보지 못하면서.`, cn: `博士，您听过这种说法吗？人一旦受苦久了，就会开始习惯，甚至舍不得离开这种苦难。说这话的人大约以为自己天杀的富有洞见！却看不见人们在苦难中挣扎，只是因为乌萨斯母亲早已病入膏肓。`, tw: `博士，您聽過這種說法嗎？人一旦受苦久了，就會開始習慣，甚至捨不得離開這種苦難。說這話的人大約以為自己天殺的富有洞見！卻看不見人們在苦難中掙扎，只是因為烏薩斯母親早已病入膏肓。` },
+  { name: "Talk after Trust Increase 2", zh: "信赖提升后交谈2", zhT: "信賴提升後交談2", en: `No need to hide it, Doctor. I know that is Vit's letter. Even my being able to arrive here safely—that too bears his hand in it, doesn't it. No, there's no need to show it to me. Whatever you think in it relates to "me" is probably addressed to the abdicated emperor, not to me.`, ko: `숨기실 필요 없습니다, 박사님. 위트의 편지라는 걸 알고 있으니까요. 제가 이곳에 무사히 올 수 있었던 것도 그가 손을 써 준 덕분이겠지요. 아니요, 보여 주지 않으셔도 됩니다. 그 안에 “저”와 관련된 내용이 있다고 생각하시더라도, 그건 아마 퇴위한 황제에게 전하는 말이지, 제게 하는 말은 아닐 겁니다.`, cn: `不用藏了，博士，我知道那是维特的信。就连我能平安来到这里，其中也有他的手笔吧。不，不用给我看了。无论您认为其中有什么与“我”相关的内容，大概都是对退位皇帝的寄语，而不是对我。`, tw: `不用藏了，博士，我知道那是維特的信。就連我能平安來到這裡，其中也有他的手筆吧。不，不用給我看了。無論您認為其中有什麼與「我」相關的內容，大概都是對退位皇帝的寄語，而不是對我。` },
+  { name: "Talk after Trust Increase 3", zh: "信赖提升后交谈3", zhT: "信賴提升後交談3", en: `Family—a distant word, now further veiled in blood. Mm, you were not there, Doctor. So you do not know how I was reunited with her, and how I parted from her once again. But fortunately you were not there, too—only so can I tell you of it like this, as if... like a friend.`, ko: `가족. 아득한 단어지요. 이제는 피비린내까지 한 겹 드리웠습니다. 네, 당신은 그곳에 없었습니다, 박사님. 그러니 제가 그녀와 어떻게 재회했는지, 또 어떻게 다시 영영 작별했는지 모르시겠지요. 하지만 당신이 그곳에 없어서 다행이기도 합니다. 덕분에 이렇게 털어놓을 수 있으니까요. 마치…… 친구처럼.`, cn: `家人，遥远的词语，如今更是蒙上一层血腥。嗯，您不在那里，博士。所以您不知道我如何与她重逢，又如何与她再次诀别。可也幸好您不在那里，我才能这样和您诉说，就像……朋友一般。`, tw: `家人，遙遠的詞語，如今更是蒙上一層血腥。嗯，您不在那裡，博士。所以您不知道我如何與她重逢，又如何與她再次訣別。可也幸好您不在那裡，我才能這樣和您訴說，就像……朋友一般。` },
+  { name: "Idle", zh: "闲置", zhT: "閒置", en: `Back when I was so busy that I had no time to return to my sleeping quarters to rest, was my sleeping posture also this... hard to describe?`, ko: `예전에 침전으로 돌아가 쉴 틈도 없이 바빴을 때, 제 자는 모습도 이렇게…… 뭐라 형언하기 어려웠을까요?`, cn: `从前我忙到来不及回寝宫歇息的时候，睡姿也会这样令人……难以形容吗？`, tw: `從前我忙到來不及回寢宮歇息的時候，睡姿也會這樣令人……難以形容嗎？` },
+  { name: "Onboard", zh: "干员报到", zhT: "幹員報到", en: `Doctor, is it only you here right now? Good. Please set aside all prior perceptions you have of me, and from now on, I hope you can address me using only the code name on that paper as much as possible. "Tocka," yes.`, ko: `박사님, 지금 이곳에는 당신뿐이지요? 좋습니다. 지금까지 머릿속에 있던 저에 관한 모든 인식은 버려 주십시오. 그리고 앞으로는 되도록 그 종이에 적힌 코드네임으로만 저를 불러 주셨으면 합니다. “토스카”, 그렇습니다.`, cn: `博士，现在这里只有您，对吗？很好。请抛去先前头脑中有关我的所有认知吧，之后，希望您能尽量只用那张纸上的代号来称呼我。“冻河”，是的。`, tw: `博士，現在這裡只有您，對嗎？很好。請拋去先前頭腦中有關我的所有認知吧，之後，希望您能儘量只用那張紙上的代號來稱呼我。「凍河」，是的。` },
+  { name: "Watching Battle Record", zh: "观看作战记录", zhT: "觀看作戰記錄", en: `Videotapes—I still know how to play them. After all, those screened recordings were probably one of the only ways I could learn about the outside world without leaving Grypherburg or even the palace.`, ko: `비디오테이프라면, 저도 재생하는 법 정도는 압니다. 그 선별된 영상들은 아마 그리퍼부르크를, 아니 황궁조차 떠나지 않고 제가 바깥세상을 알 수 있는 몇 안 되는 방법 중 하나였으니까요.`, cn: `录像带，我还是知道怎么播放的。毕竟那些被筛选过的影像，大概是在不离开圣骏堡乃至皇宫的情况下，我能了解外界的仅有途径之一。`, tw: `錄像帶，我還是知道怎麼播放的。畢竟那些被篩選過的影像，大概是在不離開聖駿堡乃至皇宮的情況下，我能瞭解外界的僅有途徑之一。` },
+  { name: "Promotion 1", zh: "精英化晋升1", zhT: "精英化晉升1", en: `Most of those award ceremonies I once presided over were just formalities—many of those people's positions had even been decided when they were born. It seems that, at least, this is not how Rhodes Island operates.`, ko: `예전에 제 손을 거쳐 간 서훈식은 대부분 형식에 지나지 않았습니다. 그중 많은 이들의 자리는 심지어 태어날 때부터 이미 정해져 있었지요. 보아하니, 적어도 로도스 아일랜드는 그런 식으로 돌아가지 않는 모양이군요.`, cn: `我曾经手的那些授勋仪式，大都只是走个过场，其中许多人的位置，甚至在他们出生时就已经被决定了。看来，至少这不是罗德岛的运作方式。`, tw: `我曾經手的那些授勳儀式，大都只是走個過場，其中許多人的位置，甚至在他們出生時就已經被決定了。看來，至少這不是羅德島的運作方式。` },
+  { name: "Promotion 2", zh: "精英化晋升2", zhT: "精英化晉升2", en: `I drafted several oaths, and tore them all up. Because I am neither a soldier nor a hero, and I cannot even say I have the confidence and courage to devote everything. But, Doctor, as long as you still need me, I will be here.`, ko: `선서문을 몇 편 써 보았지만, 전부 찢어 버렸습니다. 저는 군인도 영웅도 아니고, 모든 것을 바칠 자신과 담력이 있다고조차 말할 수 없으니까요. 하지만 박사님, 당신이 필요로 하시는 한, 저는 이곳에 있겠습니다.`, cn: `我起草过几篇宣誓词，又全都撕掉了。因为我既不是军人，也不是英雄，甚至不能说有底气和胆量奉献一切。但，博士，只要您还需要，我就会在这里。`, tw: `我起草過幾篇宣誓詞，又全都撕掉了。因為我既不是軍人，也不是英雄，甚至不能說有底氣和膽量奉獻一切。但，博士，只要您還需要，我就會在這裡。` },
+  { name: "Added to Squad", zh: "编入队伍", zhT: "編入隊伍", en: `I hope this skill will prove useful.`, ko: `부디 이 기예가 쓸모가 있기를 바랍니다.`, cn: `但愿这份技艺能派上用场。`, tw: `但願這份技藝能派上用場。` },
+  { name: "Appointed as Squad Leader", zh: "任命队长", zhT: "任命隊長", en: `Are you certain?`, ko: `확실하십니까?`, cn: `您确定吗？`, tw: `您確定嗎？` },
+  { name: "Depart", zh: "行动出发", zhT: "行動出發", en: `All troops, listen—uh, no, just—let us set out.`, ko: `전군, 들으—— 어, 아닙니다, 그냥…… 출발합시다.`, cn: `全军听——呃，不，就只是，让我们出发吧。`, tw: `全軍聽——呃，不，就只是，讓我們出發吧。` },
+  { name: "Begin Operation", zh: "行动开始", zhT: "行動開始", en: `Why have they come to this?`, ko: `저들은 어쩌다 이 지경에 이르렀는가?`, cn: `他们因何至此？`, tw: `他們因何至此？` },
+  { name: "Selecting Operator 1", zh: "选中干员1", zhT: "選中幹員1", en: `I will not hold back.`, ko: `봐주지 않겠습니다.`, cn: `我不会手软。`, tw: `我不會手軟。` },
+  { name: "Selecting Operator 2", zh: "选中干员2", zhT: "選中幹員2", en: `I am ready.`, ko: `준비됐습니다.`, cn: `我准备好了。`, tw: `我準備好了。` },
+  { name: "Deployment 1", zh: "部署1", zhT: "部署1", en: `Arrived at the designated position.`, ko: `지정된 위치에 도착했습니다.`, cn: `已抵达指定位置。`, tw: `已抵達指定位置。` },
+  { name: "Deployment 2", zh: "部署2", zhT: "部署2", en: `I am still adapting to the environment.`, ko: `아직 환경에 적응하는 중입니다.`, cn: `我还在适应环境。`, tw: `我還在適應環境。` },
+  { name: "In Battle 1", zh: "作战中1", zhT: "作戰中1", en: `"May the deep forest open the way for me."`, ko: `“울창한 숲이 나를 위해 길을 열어 주기를.”`, cn: `“愿密林为我开路。”`, tw: `「願密林為我開路。」` },
+  { name: "In Battle 2", zh: "作战中2", zhT: "作戰中2", en: `"May the morning wind carry my call."`, ko: `“새벽바람이 나를 위해 부름을 전해 주기를.”`, cn: `“愿晨风为我传呼。”`, tw: `「願晨風為我傳呼。」` },
+  { name: "In Battle 3", zh: "作战中3", zhT: "作戰中3", en: `"May the beasts follow their old paths."`, ko: `“뭇짐승이 저마다의 옛길을 따라가기를.”`, cn: `“愿群兽循其旧途。”`, tw: `「願群獸循其舊途。」` },
+  { name: "In Battle 4", zh: "作战中4", zhT: "作戰中4", en: `...Not fleeing in panic, not rushing in flight.`, ko: `……두려움에 놀라, 황급히 달아나는 일 없이.`, cn: `……不因惊惧，而奔逃仓促。`, tw: `……不因驚懼，而奔逃倉促。` },
+  { name: "4-star Result", zh: "完成高难行动", zhT: "完成高難行動", en: `Your calculations always make me secretly glad—and secretly regretful—that I never truly stood on the opposite side of Rhodes Island.`, ko: `당신의 계산을 볼 때마다, 제가 정말로 로도스 아일랜드의 맞은편에 서 본 적이 없다는 사실에 남몰래 안도하면서도, 또 남몰래 아쉬워하게 됩니다.`, cn: `您的计算总是让我暗自庆幸，也暗自遗憾，自己不曾真的站到过罗德岛的对立面。`, tw: `您的計算總是讓我暗自慶幸，也暗自遺憾，自己不曾真的站到過羅德島的對立面。` },
+  { name: "3-star Result", zh: "3星结束行动", zhT: "3星結束行動", en: `I like the moment the arrow leaves the string. At least from that instant until it hits the target, that arrow is free.`, ko: `저는 화살이 시위를 떠나는 순간을 좋아합니다. 적어도 그 순간부터 표적에 꽂히기 전까지, 그 화살은 자유로우니까요.`, cn: `我喜欢箭矢离弦的瞬间，至少从那一刻到击中目标之前，那支箭是自由的。`, tw: `我喜歡箭矢離弦的瞬間，至少從那一刻到擊中目標之前，那支箭是自由的。` },
+  { name: "Sub 3-star Result", zh: "非3星结束行动", zhT: "非3星結束行動", en: `I will go back and help you review it.`, ko: `돌아가서 복기를 도와드리겠습니다.`, cn: `我会回去帮您复盘。`, tw: `我會回去幫您復盤。` },
+  { name: "Operation Failure", zh: "行动失败", zhT: "行動失敗", en: `It's all right, there is still tomorrow. At least... we still have tomorrow.`, ko: `괜찮습니다, 아직 내일이 있으니까요. 적어도…… 우리에겐 아직 내일이 있습니다.`, cn: `没关系，还有明天。至少……我们还有明天。`, tw: `沒關係，還有明天。至少……我們還有明天。` },
+  { name: "Assigned to Facility", zh: "进驻设施", zhT: "進駐設施", en: `The layout here... feels very familiar...`, ko: `이곳의 꾸밈새, 무척 익숙하군요……`, cn: `这里的布置，很熟悉……`, tw: `這裡的佈置，很熟悉……` },
+  { name: "Tap", zh: "戳一下", zhT: "戳一下", en: `...Damn it! Wait—sorry, that was not directed at you.`, ko: `……젠장! 잠깐, 죄송합니다. 당신에게 한 말이 아닙니다.`, cn: `……该死！等等，抱歉，这并不针对您。`, tw: `……該死！等等，抱歉，這並不針對您。` },
+  { name: "Trust Tap", zh: "信赖触摸", zhT: "信賴觸摸", en: `It seems you were looking for me.`, ko: `보아하니, 저를 찾고 계셨군요.`, cn: `看来，您是在找我。`, tw: `看來，您是在找我。` },
+  { name: "Title", zh: "标题", zhT: "標題", en: `Arknights.`, ko: `명일방주.`, cn: `明日方舟。`, tw: `明日方舟。` },
+  { name: "New Year's Blessing", zh: "新年祝福", zhT: "新年祝福", en: `I am not sure what New Year customs Rhodes Island has, so I only gathered some juniper branches to decorate that little fir tree in the cafeteria. Yes, I am used to preparing early. If you have no other questions, would you like to come over with me, Doctor?`, ko: `로도스 아일랜드에 어떤 새해 풍습이 있는지 잘 몰라서, 식당에 있는 그 조그만 전나무를 장식할 노간주나무 가지만 조금 주워 왔습니다. 네, 저는 일찍 준비해 두는 게 습관이라서요. 더 물으실 것이 없다면, 저와 함께 가시겠습니까, 박사님?`, cn: `我不确定罗德岛有什么关于新年的习俗，所以只捡了一些杜松枝，用来装饰食堂里那棵小小的冷杉。是的，我习惯早做准备。如果您没有其他的问题了，要和我一起过去吗，博士？`, tw: `我不確定羅德島有什麼關於新年的習俗，所以只撿了一些杜松枝，用來裝飾食堂裡那棵小小的冷杉。是的，我習慣早做準備。如果您沒有其他的問題了，要和我一起過去嗎，博士？` },
+  { name: "Greeting", zh: "问候", zhT: "問候", en: `The documents are in a mess again, Doctor. Never mind—if you need it, simply organizing them is still something I can do.`, ko: `서류가 또 어질러졌군요, 박사님. 됐습니다. 필요하시다면, 정리하는 정도는 저도 할 수 있으니까요.`, cn: `文件又乱了，博士。罢了，如果您需要的话，只是整理一下它们，我还是可以做到的。`, tw: `文件又亂了，博士。罷了，如果您需要的話，只是整理一下它們，我還是可以做到的。` },
+  { name: "Birthday", zh: "生日", zhT: "生日", en: `I thought that, as an important figure of Rhodes Island, you would have a grand birthday ceremony and would not lack for gifts... Waiting for me? But I have nothing to give, Doctor. If you truly want something, then all I can offer is worthless confession—or rather, a sincere heart.`, ko: `로도스 아일랜드의 중요 인물이시니, 성대한 생일 의식이 열리고 선물도 부족하지 않으실 거라 생각했습니다만…… 저를 기다리셨다고요? 하지만 저는 드릴 수 있는 게 없습니다, 박사님. 정 원하신다면, 제가 드릴 수 있는 것은 가치 없는 고백뿐입니다. 아니, 진심 하나라고 해야 할까요.`, cn: `我以为，身为罗德岛的重要人物，您会有盛大的生日典礼，也不会缺少礼物……在等我？可我送不出什么，博士。如果您实在想要，那我能给出的也只有无价值的剖白，或者说，一颗真心。`, tw: `我以為，身為羅德島的重要人物，您會有盛大的生日典禮，也不會缺少禮物……在等我？可我送不出什麼，博士。如果您實在想要，那我能給出的也只有無價值的剖白，或者說，一顆真心。` },
+  { name: "Anniversary Celebration", zh: "周年庆典", zhT: "週年慶典", en: `"We shall sing and love, happiness will descend upon the world. All, all people will welcome that day." Today I heard this prayer over the broadcast—there was no Saint Fool in it, no Emperor—only a pure vision. Mm, let us go out and walk a little, Doctor.`, ko: `“우리는 노래하고 사랑하리니, 행복이 이 세상에 내려오리라. 모든, 모든 사람이 그날을 맞이하리라.” 오늘 방송에서 이 기도문을 들었습니다. 그 안에는 유로지비도, 황제도 없었습니다. 오직 순수한 소망뿐이었지요. 음, 잠시 나가서 걸읍시다, 박사님.`, cn: `“我们将歌唱与热爱，幸福会降临人间。所有所有的人，都将迎来那一天。”今天，我从广播里听到这段祷词，里面没有圣愚，没有皇帝——只有纯洁的愿景。嗯，让我们稍微出去走走吧，博士。`, tw: `「我們將歌唱與熱愛，幸福會降臨人間。所有所有的人，都將迎來那一天。」今天，我從廣播裡聽到這段禱詞，裡面沒有聖愚，沒有皇帝——只有純潔的願景。嗯，讓我們稍微出去走走吧，博士。` },
 ];
 const VOICE_KO = { "Appointed as Assistant": "어시스턴트 임명", "Talk 1": "대화 1", "Talk 2": "대화 2", "Talk 3": "대화 3", "Talk after Promotion 1": "정예화 후 대화 1", "Talk after Promotion 2": "정예화 후 대화 2", "Talk after Trust Increase 1": "신뢰도 상승 후 대화 1", "Talk after Trust Increase 2": "신뢰도 상승 후 대화 2", "Talk after Trust Increase 3": "신뢰도 상승 후 대화 3", "Idle": "방치", "Onboard": "오퍼레이터 입사", "Watching Battle Record": "작전 기록 감상", "Promotion 1": "1차 정예화", "Promotion 2": "2차 정예화", "Added to Squad": "편성", "Appointed as Squad Leader": "팀장 임명", "Depart": "작전 출발", "Begin Operation": "작전 개시", "Selecting Operator 1": "오퍼레이터 선택 1", "Selecting Operator 2": "오퍼레이터 선택 2", "Deployment 1": "배치 1", "Deployment 2": "배치 2", "In Battle 1": "작전 중 1", "In Battle 2": "작전 중 2", "In Battle 3": "작전 중 3", "In Battle 4": "작전 중 4", "4-star Result": "고난이도 작전 완료", "3-star Result": "3성 작전 종료", "Sub 3-star Result": "3성 미만 작전 종료", "Operation Failure": "작전 실패", "Assigned to Facility": "시설 배치", "Tap": "터치", "Trust Tap": "신뢰도 터치", "Title": "타이틀", "New Year's Blessing": "새해 인사", "Greeting": "인사", "Birthday": "생일", "Anniversary Celebration": "기념일" };
 
@@ -1135,142 +1163,21 @@ const ASSETS = [
   { type: "other", src: "other/other_ (9).jpg" },
   { type: "other", src: "other/other_ (10).jpg" },
   { type: "other", src: "other/other_ (11).jpg" },
+  { type: "other", src: "other/other_ (12).jpg" },
   { type: "other", src: "other/other_ (1).png" },
   { type: "other", src: "other/other_ (2).png" },
   { type: "other", src: "other/other_ (3).png" },
 ];
-// ===== YOUR LINKS: the small buttons under your name =====
+// ===== YOUR LINKS: the small buttons on Home =====
 // Copy a line to add one. nameKo is optional.
 const LINKS = [
   { name: "@fedyushenka", url: "https://x.com/fedyushenka" },
   { name: "rednote", nameKo: "샤오홍슈", url: "https://www.rednote.com/user/profile/680678a9000000000e011618" },
-  { name: "Pushoong (ask me!)", nameKo: "푸슝 (질문 받아요!)", url: "https://pushoong.com/ask/3725800124" },
-];
-// ===== HOME: your name, the line under it, and the two pop-ups =====
-// Write between the backticks. Line breaks are kept.
-// If you write only one language, delete the words in the other one and yours shows in both.
-const ME = {
-  name: "Fedyushenka",
-  nameKo: "이타모",
-  bio: "", // optional line under your name
-  bioKo: "",
-};
-// "Profile" pop-up: one little card per block. Copy a block to add another card.
-const PROFILE = [
-  { tag: "Me", tagKo: "저는요",
-    text: `Hi, I'm Fedyushenka! Adult, from Poland, studying Korean on my own.
-I'm not the best at English either, so please bear with me!`,
-    textKo: `안녕하세요, 이타모예요! 성인이고, 저는 외국인이에요. 그저 혼자 한국어를 공부하는 사람일 뿐이에요... (폴란드 출신이에요)
-영어도 그렇게 잘하는 편은 아니니, 어색해도 너그럽게 봐 주세요!` },
-  { tag: "My account", tagKo: "성향", note: "Arknights only", noteKo: "명일방주 전용",
-    facts: [
-      { what: ["I talk about", "주로 하는 얘기"], answer: ["Fyodor and Nikto! Sometimes other Arknights stuff and daily life", "표도르와 닉토! 가끔 다른 명방 이야기와 일상"] },
-      { what: ["Language", "언어"], answer: ["My account is in Korean, but I love interacting with the English community too!", "계정은 한국어로 운영하지만, 영어권 분들과의 교류도 좋아해요!"] },
-      { what: ["I post", "올리는 것"], answer: ["Mostly art reposts (RT), sometimes my drawings and art I commissioned", "주로 그림 RT, 가끔 제 그림과 직접 넣은 커미션"] },
-      { what: ["Spoilers", "스포일러"], answer: ["Not spoiler free!", "있어요, 주의해 주세요!"] },
-      { what: ["NSFW", "수위"], answer: ["Barely any, mostly friendly", "거의 없어요, 대체로 건전해요"] },
-      { what: ["DMs, replies", "디엠·답멘"], answer: ["I'm slow to answer", "답장이 느려요"] },
-      { what: ["Sundays", "일요일"], answer: ["Not active, please avoid contacting me", "활동하지 않아요. 이날은 되도록 연락을 삼가 주세요"] },
-      { what: ["Unfollowing", "이별"], answer: ["Followers: FUB free. Mutuals: if we don't match, please block and unblock me or remove me", "팔로워분들은 FUB free. 트친분들은 성향이 안 맞으면 블언블이나 팔로워 삭제로 부탁드려요"] },
-    ] },
-  { tag: "CP", tagKo: "커플링", note: "BL>GL=HL", // note = faint text beside the tag
-    // The first one is picked at the start. Write your own thoughts between the backticks of text / textKo.
-    cps: [
-      { rank: "Main", rankKo: "최애", name: "Fyodor × Nikto", nameKo: "표도르 × 닉토",
-        picture: "makesweet-bgwtbn.gif", // optional, sits next to index.html
-        // Little facts: [what, 한국어], [answer, 한국어]. adult: true hides the answer behind an 18+ click.
-        facts: [
-          { what: ["Top", "공"], answer: ["Fyodor", "표도르"] },
-          { what: ["Bottom", "수"], answer: ["Nikto", "닉토"] },
-          { what: ["Reversible?", "리버스"], answer: ["No", "불가"] },
-          { what: ["Nikto's body type", "닉토 신체 타입"], answer: ["Cuntboy", "컨트보이"], adult: true },
-        ],
-        text: ``,
-        textKo: `` },
-      { rank: "Second", rankKo: "차애", name: "Rankin × Nikto", nameKo: "렌킨 × 닉토",
-        facts: [
-          { what: ["Top", "공"], answer: ["Rankin", "렌킨"] },
-          { what: ["Bottom", "수"], answer: ["Nikto", "닉토"] },
-          { what: ["Reversible?", "리버스"], answer: ["No", "불가"] },
-          { what: ["Nikto's body type", "닉토 신체 타입"], answer: ["Cuntboy", "컨트보이"], adult: true },
-        ],
-        text: ``,
-        textKo: `` },
-      { rank: "Third", rankKo: "삼애", name: "Fyodor × Witte", nameKo: "표도르 × 위트",
-        facts: [
-          { what: ["Top", "공"], answer: ["Fyodor", "표도르"] },
-          { what: ["Bottom", "수"], answer: ["Witte", "위트"] },
-          { what: ["Reversible?", "리버스"], answer: ["Yes", "가능"] },
-          { what: ["Body types", "신체 타입"], answer: ["Depends on my mood", "그때그때 기분 따라 달라요"] },
-        ],
-        text: ``,
-        textKo: `` },
-    ],
-    tip: "Check the pictures at the end for other CPs I enjoy!", tipKo: "그 외에 좋아하는 커플링은 맨 아래 이미지를 확인해 주세요!" },
-];
-// LOVE and HATE tags at the end: ["English", "Korean"]. An empty list isn't shown.
-const LOVE = [
-  ["Fyodor", "표도르"],
-  ["Nikto", "닉토"],
-  ["Fyonikto", "표닉토"],
-  ["Everything with Fyodor in it", "표도르가 있는 모든 것"],
-  ["Talking about headcanons", "썰 푸는 것"],
-  ["Bears", "곰"],
-];
-const HATE = [
-  ["Serious insults toward Fyodor/Tocka (jokes are fine)", "표도르/토스카를 향한 심한 욕설 (장난은 제외)"],
-  ["Bashing other people's favorites", "남의 최애 비하"],
-  ["Twisting words or starting fights on purpose over different character views", "캐해 차이로 일부러 오해하거나 싸움을 거는 것"],
-  ["Fighting over CPs", "커플링으로 싸우는 것"],
-];
-// Pictures at the end of the "Profile" pop-up. They sit next to index.html, not in a folder.
-const ABOUT_PICTURES = ["info1.png", "info2.png"];
-// "My journey" pop-up. Photos are optional: photos: ["logs/me1.jpg"],
-const STORY = {
-  title: "My journey with Fyodor",
-  titleKo: "표도르와 함께한 여정",
-  text: `Coming soon!`,
-  textKo: `곧 올릴게요!`,
-  photos: [],
-};
-// ===== SHH: Nikto hides behind "Nobody is here." at the bottom of Home (his name means "nobody") =====
-// The first picture is the one that peeks in; clicking him shows all of them.
-// Until the first picture exists, a gray stand-in peeks out instead.
-const NIKTO = [
-  "nikto/nikto1.png",
-];
-// ===== LOG: your own little posts =====
-// Add a new { ... }, block for each post. The newest date always shows first.
-// date is year-month-day. Everything else is optional; write only one language if you like.
-// Line breaks between the backticks are kept. Photos go in a folder named "logs":
-//   photos: ["logs/package1.jpg", "logs/package2.jpg"],
-const LOGS = [
-  {
-    date: "2026-12-24",
-    title: "My Collection is open!",
-    titleKo: "내 컬렉션 탭을 열었어요!",
-    text: `Added a new tab for my merch. Photos coming soon!`,
-    textKo: `굿즈를 모아 둘 새 탭을 만들었어요. 사진은 곧 올릴게요!`,
-  },
-];
-// ===== MY COLLECTION: your own merch photos =====
-// Put the photos in a folder named "collection", then add one line per photo.
-// kind is "official", "fan" (bought from fans) or "commission" (made for you). Everything after src is optional.
-// More than one picture of the same item? Add them with more, separated by commas:
-//   more: ["collection/photo1-back.jpg", "collection/photo1-box.jpg"],
-// Copy these examples, remove the // in front, and edit them:
-//   { kind: "official", src: "collection/photo1.jpg", name: "Acrylic stand", nameKo: "아크릴 스탠드", note: "Bought in 2026", noteKo: "2026년 구매" },
-//   { kind: "fan", src: "collection/photo2.jpg", name: "Keyring", nameKo: "키링", artist: "@artist", link: "https://x.com/artist" },
-//   { kind: "commission", src: "collection/photo3.jpg", name: "My commission", nameKo: "내 커미션", artist: "@artist", link: "https://x.com/artist" },
-const COLLECTION = [
-  { kind: "fan", src: "collection/keychain1.jpg", more: ["collection/keychain1-back.jpg"], name: "Keychain", nameKo: "키링" },
-  { kind: "fan", src: "collection/keychain2.jpg", more: ["collection/keychain2-back.jpg"], name: "Keychain", nameKo: "키링" },
-  { kind: "fan", src: "collection/standee1.jpg", name: "Little Standee", nameKo: "미니 스탠드" },
 ];
 // ==================================
 
 const $ = id => document.getElementById(id);
-$("title").textContent = "Frozen River"; // site name; Korean is in the HOME section below
+$("title").textContent = "Tocka Archive";
 
 let list = [], index = 0;
 
@@ -1565,8 +1472,183 @@ const KO = {
   "Operator info, files, and dialogue were taken from": "오퍼레이터 정보, 파일, 대사 출처:",
   "(CC BY-SA). Tocka and all official assets belong to Hypergryph / Yostar.": "(CC BY-SA). 토스카 및 모든 공식 에셋의 권리는 Hypergryph / Yostar에 있습니다.",
   "Arknights Wiki": "Arknights Wiki",
-  "Last updated: December 2026": "마지막 업데이트: 2026년 12월",
+  "Last updated: January 2027": "마지막 업데이트: 2027년 1월",
   "Your browser blocks downloads from a local file. Right-click the image and choose Save image as.": "브라우저가 로컬 파일 다운로드를 차단합니다. 이미지를 마우스 오른쪽 버튼으로 클릭한 뒤 ‘이미지를 다른 이름으로 저장’을 선택하세요."
+};
+
+// ===== TRADITIONAL CHINESE PAGE TEXT (edit the wording here) =====
+const TW = {
+  "Tocka Archive": "凍河資料庫",
+  "Archive": "檔案庫",
+  "Assets": "素材",
+  "Database": "資料庫",
+  "Operator": "幹員",
+  "File": "檔案",
+  "Dialogue": "語音",
+  "All": "全部",
+  "Sprites": "立繪",
+  "CGs": "CG",
+  "Other": "其他",
+  "Playable": "可操作",
+  "(without weapon)": "（無武器）",
+  "Incognito": "便裝",
+  "Emperor": "皇帝",
+  "(without scepter)": "（無權杖）",
+  "Stats": "屬性",
+  "Trait": "特性",
+  "Talents": "天賦",
+  "Skills": "技能",
+  "Basic Info": "基礎檔案",
+  "Physical Exam": "綜合體檢測試",
+  "Default (#1)": "預設 (#1)",
+  "Download": "下載",
+  "Close": "關閉",
+  "Transparent background": "透明背景",
+  "Thank you for visiting! I originally built this archive for myself so I wouldn't have to dig through folders anymore, and decided to share it hoping fellow Tocka/Fyodor fans find it useful too. I try to update it whenever I can.": "感謝你的到訪！這個資料庫原本只是做給自己用的，因為不想再翻一堆資料夾。後來決定公開，希望也能幫到其他喜歡凍河／費奧多爾的粉絲。有空時我會盡量更新。",
+  "This is a strictly non-profit fan site created solely to gather everything of him in one place.": "本站是完全非營利的粉絲網站，只為了把關於他的一切集中在一處。",
+  "Last updated: January 2027": "最後更新：2027年1月",
+  "Your browser blocks downloads from a local file. Right-click the image and choose Save image as.": "瀏覽器不允許從本機檔案下載。請在圖片上按右鍵，選擇「另存圖片」。",
+  "A feeling akin to great sadness in Russian": "俄語中近似深沉悲傷的情感",
+  "Etymology": "詞源",
+  "Internal name": "內部名稱",
+  "File no.": "幹員編號",
+  "Illustrator": "畫師",
+  "Class": "職業",
+  "Supporter": "輔助",
+  "Branch": "分支",
+  "Supportive Ranger": "游擊手",
+  "Faction": "所屬陣營",
+  "Ursus": "烏薩斯",
+  "Position": "位置",
+  "Tags": "標籤",
+  "Can use Trigger Effects to help in combat": "可以使用觸發型效果協助作戰",
+  "How to obtain": "獲得方式",
+  "[CN] Standard Headhunting": "[CN] 標準尋訪",
+  "Ranged": "遠程位",
+  "Support": "支援",
+  "Nuker": "爆發",
+  "Gender": "性別",
+  "Male": "男",
+  "Combat Experience": "戰鬥經驗",
+  "None": "無",
+  "Place of Birth": "出身地",
+  "Date of Birth": "生日",
+  "December 27th": "12月27日",
+  "Race": "種族",
+  "Height": "身高",
+  "Infection Status": "礦石病感染情況",
+  "Originium crystals distributed across skin surface, confirmed Infected by medical examination.": "體表有源石結晶分布，參照醫學檢測報告，確認為感染者。",
+  "Physical Strength": "物理強度",
+  "Average": "普通",
+  "Mobility": "戰場機動",
+  "Standard": "標準",
+  "Endurance": "生理耐受",
+  "Tactical Acumen": "戰術規劃",
+  "Combat Skill": "戰鬥技巧",
+  "Originium Arts Assimilation": "源石技藝適應性",
+  "Excellent": "優良",
+  "Overview": "概覽",
+  "Rarity": "稀有度",
+  "Archetype": "分支",
+  "Support, Nuker": "支援、爆發",
+  "Can use Trigger effects to help in combat": "可以使用觸發型效果協助作戰",
+  "Stat": "屬性",
+  "Base": "初始",
+  "Elite 1": "精英1",
+  "Elite 2": "精英2",
+  "HP": "生命上限",
+  "ATK": "攻擊",
+  "DEF": "防禦",
+  "RES": "法術抗性",
+  "DP cost": "部署費用",
+  "Block": "阻擋數",
+  "Redeploy": "再部署時間",
+  "Attack interval": "攻擊間隔",
+  "Trust bonus": "信賴加成",
+  "70 s": "70秒",
+  "2.1 s": "2.1秒",
+  "HP +200, ATK +50": "生命上限 +200，攻擊 +50",
+  "Silence of the Night (Elite 1)": "夜的啞然（精英1）",
+  "Silence of the Night (Elite 2)": "夜的啞然（精英2）",
+  "Imprints in the Snow (Elite 2)": "雪的印痕（精英2）",
+  "When Tocka's own Trigger effect activates, recovers 1 SP and heals one friendly operator in range for 40% of ATK (60% from Potential 3).": "自身的觸發型效果觸發時回復1點技力，並為攻擊範圍內一名友方幹員治療相當於攻擊力40%的生命（潛能3起為60%）。",
+  "Same effect, with 2 SP and 80% of ATK (100% from Potential 3).": "效果相同，改為回復2點技力、治療攻擊力80%的生命（潛能3起為100%）。",
+  "The next basic attack after a Trigger effect deals splash damage and applies 20% Enfeeble for 6 s (8 s from Potential 5). The target takes 80% of ATK as Arts damage per second during it.": "觸發型效果觸發後，下一次普通攻擊造成範圍傷害，並施加20%虛弱，持續6秒（潛能5起為8秒）。期間目標每秒受到相當於攻擊力80%的法術傷害。",
+  "A Man With Nothing": "一無所有之人",
+  "A Heart Longing to Howl": "意欲呼嘯之心",
+  "A Spring Walked Alone": "踽踽獨行之春",
+  "Auto. Applies Trigger to 2 operators (3 from Rank 8). When attacked, the target gains a Barrier that decays over 10 s and stuns the attacker for 3 s.": "自動觸發。對2名幹員施加觸發型效果（等級8起為3名）：目標受到攻擊時，獲得在10秒內逐漸衰減的屏障，並使攻擊者暈眩3秒。",
+  "Rank": "等級",
+  "Initial SP": "初始技力",
+  "SP cost": "技力消耗",
+  "Barrier (ATK)": "屏障（攻擊力）",
+  "Auto, unlocked at Elite 1. Applies Trigger to 1 operator. When their skill is ready, they gain ASPD for 15 s and the skill auto-activates.": "自動觸發，精英1開放。對1名幹員施加觸發型效果：目標技能就緒時，攻擊速度提升15秒，並自動開啟技能。",
+  "ASPD": "攻擊速度",
+  "Manual, 20 s, unlocked at Elite 2. Gains ASPD and attacks 4 enemies with a stun. Applies a Trigger that grants Tocka and the target an ATK buff decaying over 15 s, then moves on.": "手動觸發，持續20秒，精英2開放。攻擊速度提升，攻擊4名敵人並使其暈眩。施加觸發型效果：使凍河與目標獲得在15秒內逐漸衰減的攻擊力提升，之後轉移至其他目標。",
+  "Damage": "傷害",
+  "ATK buff": "攻擊力提升",
+  "Promotion": "精英化",
+  "Level required": "所需等級",
+  "Materials": "材料",
+  "Elite 1, Lv. 80": "精英1 Lv. 80",
+  "LMD": "龍門幣",
+  "Supporter Chip ×5, Polyketon ×7, Device ×3": "輔助晶片 ×5、酮凝集 ×7、裝置 ×3",
+  "Supporter Dualchip ×4, Nucleic Crystal Sinter ×4, Incandescent Alloy Block ×2": "輔助雙晶片 ×4、燒結核凝晶 ×4、熾合金塊 ×2",
+  "Potentials": "潛能",
+  "Potential": "潛能",
+  "Effect": "效果",
+  "DP cost −1": "部署費用 −1",
+  "Improves Silence of the Night": "強化「夜的啞然」",
+  "ATK +40": "攻擊 +40",
+  "Improves Imprints in the Snow": "強化「雪的印痕」",
+  "Introduction": "簡介",
+  "Lyrics": "歌詞",
+  "We don't own the rights to these lyrics, so they aren't copied here. You can read them on the Arknights Wiki.": "我們並不擁有歌詞的版權，因此沒有轉載。你可以在 Arknights Wiki 上閱讀。",
+  "Read the lyrics ↗": "閱讀歌詞 ↗",
+  "Video": "影片",
+  "Watch on YouTube ↗": "在 YouTube 觀看 ↗",
+  "Alternate titles": "其他標題",
+  "Release date": "發行日期",
+  "Associated chars.": "相關角色",
+  "General Information": "基本資訊",
+  "Length": "長度",
+  "Performer": "演唱",
+  "Composer": "作曲",
+  "Arranger": "編曲",
+  "Lyricist": "作詞",
+  "Producer": "製作人",
+  "Tocka": "凍河",
+  "Tocka (Тоска)": "凍河 (Тоска)",
+  "还有谁会记得昨日，记得今夜，记得……你？": "還有誰會記得昨日，記得今夜，記得……你？",
+  "Support Operator Tocka, using his skills to make ends meet.": "輔助幹員凍河，用技藝為自己換取生活的必需。",
+  "From that moment on, he had both nothing and everything.": "自此，他既一無所有，亦無所不有。",
+  "Have at least 25% Trust with Tocka": "凍河信賴達到25%",
+  "Have at least 50% Trust with Tocka": "凍河信賴達到50%",
+  "Have at least 100% Trust with Tocka": "凍河信賴達到100%",
+  "Have at least 150% Trust with Tocka": "凍河信賴達到150%",
+  "Have 200% Trust with Tocka": "凍河信賴達到200%",
+  "Promote Tocka to Elite 2": "凍河晉升至精英2",
+  "Merch": "周邊",
+  "Chibi": "小人",
+  "Tocka chibi": "凍河小人",
+  "His animated chibi can be viewed on PRTS, a Chinese Arknights wiki.": "他的動態小人可以在中文明日方舟維基 PRTS 上觀看。",
+  "Open chibi viewer ↗": "開啟小人檢視器 ↗",
+  "Open the page and scroll to 干员模型 (operator model).": "開啟頁面，捲動到「干员模型」（幹員模型）。",
+  "Pick an animation from the 动作 list on the right.": "在右側的「动作」清單中選擇動作。",
+  "Drag to move, Ctrl + mouse wheel to zoom, double-click to reset.": "拖曳移動，Ctrl + 滑鼠滾輪縮放，按兩下重設。",
+  "Save it with the PNG, WebM or GIF buttons next to 导出 (export).": "用「导出」（匯出）旁的 PNG、WebM 或 GIF 按鈕儲存。",
+  "(Elite 1)": "（精英1）",
+  "(Elite 2)": "（精英2）",
+  "Home": "首頁",
+  "Welcome to Tocka Archive!": "歡迎來到凍河資料庫！",
+  "Check out all Fyodor assets!": "來看看費奧多爾的所有素材！",
+  "Sprites, CGs and other art": "立繪、CG 與其他圖片",
+  "Credits": "來源",
+  "Game assets": "遊戲素材",
+  "Tocka, Arknights and all official assets belong to Hypergryph / Yostar.": "凍河、《明日方舟》及所有官方素材的權利均屬於 Hypergryph / Yostar。",
+  "Operator info, files and dialogue": "幹員資訊、檔案與語音",
+  "Taken from": "取自",
+  "rednote": "小紅書"
 };
 
 let uiLang = "en";
@@ -1576,6 +1658,11 @@ function korean(text) {
   if (KO[key]) return text.replace(key, KO[key]);
   return text.replace(/^(\d+) assets?$/, "에셋 $1개").replace(/^Add image at (.*)$/, "이미지를 추가하세요: $1");
 }
+function chinese(text) {
+  const key = text.trim();
+  if (TW[key]) return text.replace(key, TW[key]);
+  return text.replace(/^(\d+) assets?$/, "共 $1 項").replace(/^Add image at (.*)$/, "請加入圖片：$1");
+}
 function translatePage() {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let node; (node = walker.nextNode());) {
@@ -1583,7 +1670,7 @@ function translatePage() {
     let saved = originals.get(node);
     // text the page has rewritten since last time counts as new English text
     if (!saved || node.data !== saved.shown) saved = { en: node.data };
-    saved.shown = uiLang === "ko" ? korean(saved.en) : saved.en;
+    saved.shown = uiLang === "ko" ? korean(saved.en) : uiLang === "zh" ? chinese(saved.en) : saved.en;
     originals.set(node, saved);
     if (node.data !== saved.shown) node.data = saved.shown;
   }
@@ -1592,7 +1679,7 @@ new MutationObserver(translatePage).observe(document.body, { childList: true, su
 
 function setLanguage(lang) {
   uiLang = lang;
-  document.documentElement.lang = lang;
+  document.documentElement.lang = lang === "zh" ? "zh-Hant" : lang;
   document.querySelectorAll("[data-ui]").forEach(b => b.setAttribute("aria-pressed", b.dataset.ui === lang));
   translatePage();
   renderFiles();
@@ -1605,7 +1692,7 @@ const navButtons = document.querySelectorAll("nav [data-view]");
 navButtons.forEach(b => b.onclick = () => {
   const view = b.dataset.view;
   navButtons.forEach(x => x === b ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current"));
-  ["home", "assets", "chibi", "collection", "log", "operator", "file", "dialogue"].forEach(id => $(id).hidden = id !== view);
+  ["home", "assets", "chibi", "operator", "file", "dialogue"].forEach(id => $(id).hidden = id !== view);
   document.body.dataset.view = view;
   scrollTo(0, 0);
   movePill();
@@ -1857,7 +1944,7 @@ KO["Support Operator Tocka, using his skills to make ends meet."] = "자신의 �
 KO["From that moment on, he had both nothing and everything."] = "그 순간부터, 그는 아무것도 가지지 못했고 또한 모든 것을 가졌다.";
 
 // ===== FILE TABS =====
-KO["Profile"] = "프로필";
+KO["Profile"] = "객관적 이력";
 let showOriginal = false;
 const trust = n => [`Have at least ${n}% Trust with Tocka`, `토스카 신뢰도 ${n}% 이상`];
 const UNLOCK = {
@@ -1896,24 +1983,24 @@ const fileTabs = [...FILES.map(f => ["file", f]), ...VOICE.map(v => ["dialogue",
   return { file, name, content, button };
 });
 function renderFiles() {
-  const ko = uiLang === "ko";
+  const say = (en, ko, zh) => ({ ko, zh })[uiLang] || en;
   fileTabs.forEach(({ file, name, content, button }) => {
-    const body = (showOriginal ? file.cn : ko ? file.ko : file.en).trim();
-    name.textContent = showOriginal ? file.zh : ko ? (file.zh === "客观履历" ? "객관적 이력" : KO[file.name] || file.name) : file.name;
-    name.lang = showOriginal ? "zh" : uiLang;
-    content.textContent = body || (ko ? "여기에 텍스트를 붙여넣으세요" : "Paste text here");
+    const body = (showOriginal ? file.cn : say(file.en, file.ko, file.tw)).trim();
+    name.textContent = showOriginal ? file.zh : say(file.name, KO[file.name] || file.name, file.zhT);
+    name.lang = showOriginal ? "zh-Hans" : document.documentElement.lang;
+    content.textContent = body || say("Paste text here", "여기에 텍스트를 붙여넣으세요", "請在此貼上文字");
     content.className = body ? "text" : "text empty";
     content.lang = name.lang;
-    button.textContent = ko ? "복사" : "Copy";
+    button.textContent = say("Copy", "복사", "複製");
     button.hidden = !body;
     button.onclick = async () => {
       const ok = await copyText(body);
-      button.textContent = ok ? (ko ? "복사됨 ✓" : "Copied ✓") : (ko ? "복사 실패" : "Copy failed");
-      setTimeout(() => { button.textContent = ko ? "복사" : "Copy"; }, 1500);
+      button.textContent = ok ? say("Copied ✓", "복사됨 ✓", "已複製 ✓") : say("Copy failed", "복사 실패", "複製失敗");
+      setTimeout(() => { button.textContent = say("Copy", "복사", "複製"); }, 1500);
     };
   });
   $("origBtn").setAttribute("aria-pressed", showOriginal);
-  $("origBtn").title = showOriginal ? (ko ? "번역 보기" : "Show translation") : (ko ? "중국어 원문 보기" : "Show original Chinese");
+  $("origBtn").title = showOriginal ? say("Show translation", "번역 보기", "返回繁體中文") : say("Show original Chinese", "중국어 원문 보기", "顯示簡體原文");
   $("origBtn").setAttribute("aria-label", $("origBtn").title);
 }
 $("origBtn").onclick = () => { showOriginal = !showOriginal; renderFiles(); };
@@ -1975,124 +2062,6 @@ $("viewer").addEventListener("close", () => {
   listBeforeElite = null;
 });
 
-// ===== MY COLLECTION TAB =====
-KO["My Collection"] = "내 컬렉션";
-KO["Official"] = "공식";
-KO["Fan-Made"] = "팬메이드";
-KO["Commissions"] = "커미션";
-KO["Artist:"] = "작가:";
-COLLECTION.forEach(c => {
-  c.type = "cg"; // the pop-up treats photos like CGs
-  if (c.name && c.nameKo) KO[c.name] = c.nameKo;
-  if (c.note && c.noteKo) KO[c.note] = c.noteKo;
-});
-function renderShelf(kind) {
-  const items = COLLECTION.filter(c => kind === "all" || c.kind === kind);
-  $("shelf").replaceChildren(...items.map(c => {
-    const card = el("div"), button = el("button"), thumb = el("span"), img = new Image();
-    card.className = "card";
-    button.className = "shelfThumb";
-    button.setAttribute("aria-label", c.name || fileName(c.src));
-    thumb.className = "thumb photo";
-    img.alt = c.name || "";
-    img.loading = "lazy";
-    img.onerror = () => { thumb.textContent = "Add image at " + c.src; };
-    img.src = url(c.src);
-    thumb.append(img);
-    button.append(thumb);
-    button.onclick = () => { listBeforeElite = list; list = items; open(c); };
-    card.append(button);
-    if (c.name || c.note || c.artist) {
-      const text = el("div");
-      text.className = "shelfText";
-      if (c.name) text.append(el("strong", c.name));
-      if (c.note) text.append(el("small", c.note));
-      if (c.artist) {
-        const credit = el("small", "Artist: "), who = el(c.link ? "a" : "span", c.artist);
-        if (c.link) { who.href = c.link; who.target = "_blank"; who.rel = "noopener"; }
-        credit.append(who);
-        text.append(credit);
-      }
-      card.append(text);
-    }
-    return card;
-  }));
-}
-document.querySelectorAll("[data-shelf]").forEach((b, i) => b.onclick = () => {
-  document.querySelectorAll("[data-shelf]").forEach(x => x.setAttribute("aria-pressed", x === b));
-  document.querySelector("#shelfTabs .slider").style.transform = `translateX(calc(var(--col) * ${i}))`;
-  renderShelf(b.dataset.shelf);
-});
-renderShelf("all");
-
-// ===== LOG TAB =====
-KO["Log"] = "로그";
-KO["Fedyushenka's Room"] = "이타모의 방";
-const both = (en, ko) => en && ko ? [en.trim(), ko.trim()] : (en || ko || "").trim();
-// Small photos that open the same picture pop-up as My Collection, without Download.
-function photoRow(post) {
-  const row = el("div");
-  row.className = "logPhotos";
-  const item = { type: "cg", kind: "log", name: post.title || post.titleKo || "", src: post.photos[0], more: post.photos.slice(1) };
-  post.photos.forEach((src, i) => {
-    const b = el("button"), img = new Image();
-    b.setAttribute("aria-label", "Photo " + (i + 1));
-    img.alt = "";
-    img.onerror = () => { b.textContent = "Add image at " + src; };
-    img.src = url(src);
-    b.append(img);
-    b.onclick = () => {
-      listBeforeElite = list;
-      list = [item];
-      open(item);
-      $("shots").children[i]?.click();
-    };
-    row.append(b);
-  });
-  return row;
-}
-function openPost(post, date) {
-  const body = $("postBody"), time = el("time", date);
-  time.dateTime = post.date;
-  body.replaceChildren(time);
-  if (post.title || post.titleKo) body.append(el("h2", both(post.title, post.titleKo)));
-  if (post.text || post.textKo) {
-    const text = el("div", both(post.text, post.textKo));
-    text.className = "text";
-    body.append(text);
-  }
-  if (post.photos?.length) body.append(photoRow(post));
-  $("post").showModal();
-  $("post").querySelector(".box").scrollTop = 0;
-}
-$("postClose").onclick = () => $("post").close();
-$("post").onclick = e => { if (e.target === $("post")) $("post").close(); };
-// The rows: date, title, first line of text, first photo, and an "open" icon.
-[...LOGS].sort((a, b) => b.date.localeCompare(a.date)).forEach(post => {
-  const [y, m, d] = post.date.split("-").map(Number);
-  const english = new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
-  const date = [english, `${y}년 ${m}월 ${d}일`];
-  const row = el("button"), main = el("span"), time = el("time", date);
-  row.setAttribute("aria-haspopup", "dialog");
-  main.className = "logMain";
-  time.dateTime = post.date;
-  main.append(time);
-  if (post.title || post.titleKo) main.append(el("strong", both(post.title, post.titleKo)));
-  if (post.text || post.textKo) main.append(el("span", both(post.text, post.textKo)));
-  if (post.photos?.length) {
-    const img = new Image();
-    img.alt = "";
-    img.loading = "lazy";
-    img.onerror = () => img.remove();
-    img.src = url(post.photos[0]);
-    row.append(img);
-  }
-  row.append(main);
-  row.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>');
-  row.onclick = () => openPost(post, date);
-  $("log").append(row);
-});
-
 // ===== File and Dialogue rows unfold and fold smoothly =====
 function smooth(d) {
   const summary = d.querySelector("summary");
@@ -2122,177 +2091,18 @@ document.querySelectorAll("#file details, #dialogue details").forEach(smooth);
 // ===== HOME AND CREDITS (Korean wording) =====
 Object.assign(KO, {
   "Home": "홈",
-  "Frozen River": "얼어붙은 강",
+  "Welcome to Tocka Archive!": "토스카 아카이브에 오신 걸 환영합니다!",
   "Check out all Fyodor assets!": "표도르 에셋 전부 보러 가기!",
-  "Merch and commissions": "굿즈와 커미션",
   "Sprites, CGs and other art": "스프라이트, CG, 기타 이미지",
-  "About me": "소개",
-  "Little updates": "소소한 근황",
-  "\"Frozen River\" is what Tocka's Chinese codename means.": "‘얼어붙은 강’은 토스카의 중국어 코드네임이 가진 뜻입니다.",
   "Credits": "출처",
   "Game assets": "게임 에셋",
   "Tocka, Arknights and all official assets belong to Hypergryph / Yostar.": "토스카, 명일방주 및 모든 공식 에셋의 권리는 Hypergryph / Yostar에 있습니다.",
   "Operator info, files and dialogue": "오퍼레이터 정보, 파일, 대사",
   "Taken from": "출처:",
 });
-// ===== HOME: profile, pop-ups and outside links =====
-$("myName").replaceWith(Object.assign(el("h2", both(ME.name, ME.nameKo)), { id: "myName" }));
-$("myBio").replaceWith(Object.assign(el("p", both(ME.bio, ME.bioKo)), { id: "myBio" }));
-const ICON = {
-  open: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>',
-};
-function treeButton(tag, name, small, icon) {
-  const b = el(tag), words = el("span");
-  b.className = "card";
-  words.append(el("strong", name));
-  if (small) words.append(el("small", small));
-  b.append(words);
-  b.insertAdjacentHTML("beforeend", ICON[icon]);
-  return b;
-}
-function popUp(...parts) {
-  $("postBody").replaceChildren(...parts);
-  $("post").showModal();
-  $("post").querySelector(".box").scrollTop = 0;
-}
-// A stack of pictures. Click the one behind and they swap places; click the front one to open it big.
-function slides(pictures) {
-  const box = el("div"), deck = el("div");
-  box.className = "slides";
-  deck.className = "deck";
-  const item = { type: "cg", kind: "info", name: "", src: pictures[0], more: pictures.slice(1) };
-  const pose = depth => depth
-    ? `translate(${5 + depth * 9}%, ${-9 - depth * 11}%) rotate(${2 + depth * 3}deg) scale(${1 - depth * .04})`
-    : "translate(-7%, 5%) rotate(-2deg) scale(1)";
-  let order = pictures.map((_, i) => i), busy = false;
-  const cards = pictures.map((src, i) => {
-    const b = el("button"), img = new Image();
-    img.alt = "";
-    img.onerror = () => { b.textContent = "Add image at " + src; };
-    img.src = url(src);
-    b.append(img);
-    b.onclick = () => {
-      if (order[0] !== i) return swap(i);
-      listBeforeElite = list;
-      list = [item];
-      open(item);
-      $("shots").children[i]?.click();
-    };
-    return b;
-  });
-  const settle = () => order.forEach((n, depth) => {
-    cards[n].style.transform = pose(depth);
-    cards[n].style.zIndex = pictures.length - depth;
-    cards[n].classList.toggle("front", depth === 0);
-    cards[n].setAttribute("aria-label", (depth ? "Bring to the front: picture " : "Open picture ") + (n + 1));
-  });
-  function swap(i) {
-    if (busy) return;
-    const old = order[0], from = cards.map(c => c.style.transform);
-    order = [i, ...order.filter(n => n !== i && n !== old), old];
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return settle();
-    busy = true;
-    // Both move apart first, trade layers in the middle, then slide back together.
-    const move = (n, side, to) => cards[n].animate([
-      { transform: from[n], easing: "cubic-bezier(.4,0,.7,1)" },
-      { transform: `translate(${side * 48}%, 0) rotate(${side * 7}deg) scale(.96)`, easing: "cubic-bezier(.2,.7,.3,1)" },
-      { transform: to },
-    ], { duration: 560 });
-    move(old, -1, pose(order.length - 1));
-    move(i, 1, pose(0)).onfinish = () => { busy = false; };
-    setTimeout(settle, 280);
-  }
-  settle();
-  deck.append(...cards);
-  box.append(el("small", ["Additional info images", "추가 정보 이미지"]), deck);
-  if (pictures.length > 1) box.append(el("small", ["Click the back one to switch, the front one to zoom", "뒤쪽을 누르면 교체, 앞쪽을 누르면 확대"]));
-  return box;
-}
-const words = part => Object.assign(el("div", both(part.text, part.textKo)), { className: "text" });
-const SOFT = {
-  heart: '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" d="M12 19.500C6 15.500 3.500 12.500 3.500 9.200 3.500 6.600 5.500 4.800 7.800 4.800c1.800 0 3.300 1 4.200 2.700.9-1.700 2.400-2.700 4.200-2.700 2.300 0 4.300 1.800 4.300 4.400 0 3.300-2.500 6.300-8.500 10.300z"/><path fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.8" stroke-linecap="round" d="M6.300 9.300c0-1.200.7-2 1.700-2.200"/></svg>',
-  cross: '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" d="M7 7l10 10M17 7L7 17"/><path fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.600" stroke-linecap="round" d="M6.500 6.800l1.700 1.700"/></svg>',
-};
-function tagRow(mark, title, tags) {
-  const row = el("div"), chips = el("div"), head = el("strong", title);
-  head.insertAdjacentHTML("afterbegin", SOFT[mark]);
-  row.className = "tagRow " + mark;
-  chips.className = "chips";
-  chips.append(...tags.map(t => el("span", t)));
-  row.append(head, chips);
-  return row;
-}
-// Small "what: answer" lines. Adult ones stay covered until clicked, and cover again on the next click.
-function factRows(facts) {
-  const box = el("div");
-  box.className = "facts";
-  facts.forEach(f => {
-    const answer = el(f.adult ? "button" : "strong", f.adult ? "" : f.answer);
-    if (f.adult) {
-      const show = on => {
-        answer.replaceChildren(el("span", on ? f.answer : ["18+ only, click to show", "19금, 눌러서 보기"]));
-        answer.setAttribute("aria-expanded", on);
-      };
-      answer.onclick = () => show(answer.getAttribute("aria-expanded") !== "true");
-      show(false);
-    }
-    box.append(el("span", f.what), answer);
-  });
-  return box;
-}
-// Ships as bubbles; the picked one turns green and its text shows below.
-function cpRows(part) {
-  const row = el("div"), view = el("div");
-  row.className = "ships";
-  view.className = "shipText";
-  view.setAttribute("aria-live", "polite");
-  const pick = i => {
-    [...row.children].forEach((b, n) => b.setAttribute("aria-pressed", n === i));
-    const cp = part.cps[i];
-    view.replaceChildren(el("b", both(cp.rank, cp.rankKo)), ...(cp.facts?.length ? [factRows(cp.facts)] : []), ...(cp.text || cp.textKo ? [words(cp)] : []));
-    if (cp.picture) {
-      const img = new Image();
-      img.alt = "";
-      img.className = "shipPicture";
-      img.onerror = () => img.remove();
-      img.src = url(cp.picture);
-      view.append(img);
-    }
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-      view.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "ease-out" });
-  };
-  row.append(...part.cps.map((cp, i) => {
-    const b = el("button", both(cp.name, cp.nameKo));
-    b.onclick = () => pick(i);
-    return b;
-  }));
-  pick(0);
-  return [row, view];
-}
-function profileCards() {
-  const cards = PROFILE.map(part => {
-    const card = el("section");
-    card.className = "pcard";
-    card.append(el("h3", both(part.tag, part.tagKo)), ...(part.note ? [el("small", both(part.note, part.noteKo))] : []), ...(part.cps ? cpRows(part) : [...(part.facts ? [factRows(part.facts)] : []), ...(part.text || part.textKo ? [words(part)] : [])]));
-    if (part.tip || part.tipKo) card.append(Object.assign(el("p", both(part.tip, part.tipKo)), { className: "tip" }));
-    return card;
-  });
-  const rows = [...(LOVE.length ? [tagRow("heart", "LOVE", LOVE)] : []), ...(HATE.length ? [tagRow("cross", "HATE", HATE)] : [])];
-  if (rows.length) {
-    const card = el("section");
-    card.className = "pcard tags";
-    card.append(...rows);
-    cards.push(card);
-  }
-  return cards;
-}
-const aboutBtn = treeButton("button", ["Profile", "프로필"], ["Preferences, CP, love and hate", "성향, 커플링, 호불호"], "open");
-aboutBtn.onclick = () => popUp(el("h2", ["Profile", "프로필"]), ...profileCards(), ...(ABOUT_PICTURES.length ? [slides(ABOUT_PICTURES)] : []));
-const storyBtn = treeButton("button", both(STORY.title, STORY.titleKo), ["How it all started", "모든 것의 시작"], "open");
-storyBtn.onclick = () => popUp(el("h2", both(STORY.title, STORY.titleKo)), words(STORY), ...(STORY.photos?.length ? [photoRow(STORY)] : []));
-$("mePair").append(aboutBtn, storyBtn);
+// ===== LINK BUTTONS ON HOME =====
 $("links").append(...LINKS.map(link => {
-  const a = el("a", both(link.name, link.nameKo));
+  const a = el("a", link.nameKo ? [link.name, link.nameKo] : link.name);
   a.className = "btn";
   a.href = link.url;
   a.target = "_blank";
@@ -2302,39 +2112,6 @@ $("links").append(...LINKS.map(link => {
     : '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>');
   return a;
 }));
-if (!ME.bio && !ME.bioKo) $("myBio").hidden = true;
-
-// ===== SHH =====
-KO["Nobody is here."] = "여긴 아무도 없어요.";
-KO["...Nobody was here."] = "……아무도 없었는데.";
-if (NIKTO.length) {
-  const line = $("nobody"), him = $("nikto"), img = him.querySelector("img");
-  const peek = on => {
-    him.classList.toggle("peek", on);
-    line.classList.toggle("found", on);
-    line.textContent = on ? "...Nobody was here." : "Nobody is here.";
-  };
-  line.hidden = him.hidden = false;
-  // A gray stand-in peeks out until the real picture is there.
-  img.onerror = () => {
-    img.onerror = null;
-    img.src = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="450" height="600" viewBox="0 0 450 600"><g fill="#4a5260"><circle cx="225" cy="110" r="78"/><rect x="105" y="180" width="240" height="480" rx="60"/></g><g fill="#e33"><ellipse cx="195" cy="102" rx="15" ry="12"/><ellipse cx="255" cy="102" rx="15" ry="12"/></g></svg>');
-  };
-  img.src = url(NIKTO[0]);
-  line.onclick = () => peek(!him.classList.contains("peek"));
-  him.onclick = () => {
-    const item = { type: "cg", kind: "nikto", name: "Nikto", src: NIKTO[0], more: NIKTO.slice(1) };
-    KO["Nikto"] = "닉토";
-    listBeforeElite = list;
-    list = [item];
-    open(item);
-  };
-  // He hides again when you click anywhere else.
-  document.addEventListener("click", e => {
-    if (him.classList.contains("peek") && !e.target.closest("#nikto, #nobody, #viewer")) peek(false);
-  });
-}
-
 // ===== GLOW: a soft green trail behind the mouse =====
 // Change these numbers to taste: size in pixels, strength 0 to 1, life in milliseconds.
 const GLOW = { on: true, size: 14, strength: .12, life: 180 };
@@ -2396,7 +2173,7 @@ if (GLOW.on && matchMedia("(hover: hover) and (pointer: fine)").matches && !matc
 
 let savedLang;
 try { savedLang = localStorage.getItem("lang"); } catch {}
-setLanguage(savedLang === "en" ? "en" : "ko"); // Korean unless the visitor picked EN before
+setLanguage(["en", "zh"].includes(savedLang) ? savedLang : "ko"); // Korean unless the visitor picked another one before
 requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("ready")));
 </script>
 </body>
