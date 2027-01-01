@@ -454,6 +454,17 @@ body[data-view="home"] #backdrop::after{content:"";position:absolute;inset:-120p
   .langRow #infoBtn{width:30px;height:30px;padding:0;display:grid;place-items:center}
 }
 @media (max-width:345px){#title{display:none}}
+/* the quiet line under Home, and the version switch in its pop-up */
+#nobody{display:block;margin:30px auto 0;padding:8px 14px;background:none;color:var(--muted);font-size:.78rem;opacity:.6;transition:opacity .4s,color .4s,letter-spacing .4s}
+#nobody:is(:hover,:focus-visible){opacity:1;color:var(--accent);letter-spacing:.06em}
+#variants{display:flex;width:fit-content;max-width:100%;margin:0 auto 10px;padding:3px;gap:2px;background:var(--soft);border-radius:999px}
+#variants[hidden]{display:none}
+#variants button{background:none;padding:5px 16px;border-radius:999px;font-size:.8rem;transition:background .25s,color .25s}
+#variants button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:700}
+#viewer.picks :is(.stage,.stage.zoom){height:66vh}
+#viewer.picks #faces{max-height:66vh}
+@media (max-width:600px){#viewer.picks :is(.stage,.stage.zoom){height:52vh}}
+@media (prefers-reduced-motion:reduce){#nobody,#variants button{transition:none}}
 #about .credit{text-wrap:balance}
 html:lang(ko) #about .credit{word-break:keep-all}
 /* Home in the center */
@@ -531,6 +542,7 @@ html:lang(ko) #about .credit{word-break:keep-all}
       <button class="goBig" data-go="assets"><span><strong>Check out all Fyodor assets!</strong><small>Sprites, CGs and other art</small></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="goMore"><button class="first" data-go="assets">Assets</button><button data-go="chibi">Chibi</button><button data-go="operator">Operator</button><button data-go="file">File</button><button data-go="dialogue">Dialogue</button></div>
     </div>
+    <button id="nobody">Nobody was here.</button>
   </section>
   <section id="assets" hidden><div class="grid" id="grid"></div></section>
   <section id="chibi" hidden>
@@ -590,6 +602,7 @@ html:lang(ko) #about .credit{word-break:keep-all}
 <dialog id="viewer">
   <button class="arrow" id="prev" aria-label="Previous">‹</button>
   <div class="box">
+  <div id="variants" role="group" aria-label="Versions" hidden></div>
   <div class="view">
     <div class="frame">
     <div class="stage"><img id="full" alt=""><p id="missing" hidden></p></div>
@@ -1214,6 +1227,14 @@ const ASSETS = [
   { type: "other", src: "other/other_ (2).png" },
   { type: "other", src: "other/other_ (3).png" },
 ];
+// ===== NIKTO: opens from "Nobody was here." at the bottom of Home =====
+// His pictures go in the sprites folder, named like Fyodor's: avg_npc_2462_1#1$1.png, avg_npc_2462_1#2$1.png ...
+// outfit(name, file ID, number after $, last expression number)
+const NIKTO = [
+  outfit("Version 1", "avg_npc_2462_1", 1, 11),
+  outfit("Version 2", "avg_npc_2185_1", 1, 10),
+  outfit("Version 3", "avg_npc_1967_1", 1, 6),
+];
 // ===== YOUR LINKS: the small buttons on Home =====
 // Copy a line to add one. nameKo is optional.
 const LINKS = [
@@ -1357,6 +1378,17 @@ function open(a) {
     };
     return b;
   }));
+  const picks = NIKTO.includes(a) ? NIKTO : [];
+  $("variants").hidden = !picks.length;
+  $("viewer").classList.toggle("picks", picks.length > 0);
+  $("variants").replaceChildren(...picks.map(v => {
+    const b = document.createElement("button");
+    b.textContent = v.name;
+    b.setAttribute("aria-pressed", v === a);
+    b.onclick = () => { if (v !== a) open(v); };
+    return b;
+  }));
+  if (picks.length) label($("caption"), "Nikto");
   show(a.src, a.name || "");
   if (!$("viewer").open) $("viewer").showModal();
   placeRing(false);
@@ -1688,6 +1720,11 @@ const TW = {
   "Home": "首頁",
   "Translations": "翻譯",
   "The Korean and Chinese translations are not mine for now. I'll fix the Korean myself later!": "目前的韓文和中文翻譯都不是我自己翻的。韓文之後我會親自修改！",
+  "Nobody was here.": "這裡沒有人來過。",
+  "Version 1": "版本1",
+  "Version 2": "版本2",
+  "Version 3": "版本3",
+  "Nikto": "尼克托",
   "Welcome to Tocka Archive!": "歡迎來到凍河資料庫！",
   "Check out all Fyodor assets!": "來看看費奧多爾的所有素材！",
   "Sprites, CGs and other art": "立繪、CG 與其他圖片",
@@ -2109,6 +2146,11 @@ $("opImg").onclick = () => {
   const current = document.querySelector('[data-elite][aria-pressed="true"]').dataset.elite;
   open(items[current - 1]);
 };
+$("nobody").onclick = () => {
+  listBeforeElite = list;
+  list = NIKTO;
+  open(NIKTO[0]);
+};
 $("viewer").addEventListener("close", () => {
   if (listBeforeElite) list = listBeforeElite;
   listBeforeElite = null;
@@ -2145,6 +2187,11 @@ Object.assign(KO, {
   "Home": "홈",
   "Translations": "번역",
   "The Korean and Chinese translations are not mine for now. I'll fix the Korean myself later!": "지금 한국어와 중국어 번역은 제가 직접 한 것이 아닙니다. 한국어는 나중에 직접 고칠 예정이에요!",
+  "Nobody was here.": "여긴 아무도 없었어요.",
+  "Nikto": "닉토",
+  "Version 1": "버전 1",
+  "Version 2": "버전 2",
+  "Version 3": "버전 3",
   "Welcome to Tocka Archive!": "토스카 아카이브에 오신 걸 환영합니다!",
   "Check out all Fyodor assets!": "표도르 에셋 전부 보러 가기!",
   "Sprites, CGs and other art": "스프라이트, CG, 기타 이미지",
